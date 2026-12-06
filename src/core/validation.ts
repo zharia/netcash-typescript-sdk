@@ -12,7 +12,7 @@ export function parseInput<T>(
 
   const paths = result.error.issues.map((issue) => {
     const suffix = issue.path.map(String).join('.');
-    return suffix.length > 0 ? rootPath + '.' + suffix : rootPath;
+    return suffix.length > 0 ? `${rootPath}.${suffix}` : rootPath;
   });
   throw new NetcashValidationError([...new Set(paths)]);
 }
