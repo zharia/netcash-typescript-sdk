@@ -9,4 +9,6 @@
 - [Security](security/README.md)
 - [Quality gates and guards](quality/README.md)
 - [Development workflow](development/README.md)
+- [Pinned environment](development/environment.md)
 - [Roadmap](../milestones/roadmap.md)
+- [Technical debt register](../TECHNICAL_DEBT.md)
