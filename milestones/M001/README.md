@@ -1,11 +1,12 @@
 # M001 — Bootstrap and Governance
 
-Status: **Engineering implementation and verification complete. G0 awaits the project owner's licence decision and formal acceptance.**
+Status: **Engineering implementation and verification complete. Apache License 2.0 selected and applied. Formal G0 acceptance remains pending.**
 
 ## Completed
 
 - Repository constitution, project charter, architecture, ontology, source register, quality and security documentation.
 - Strict TypeScript/native ESM package scaffold and exact direct dependency pins.
+- Apache License 2.0 added as `LICENSE`; package metadata declares SPDX identifier `Apache-2.0`.
 - Generated and committed pnpm and Nix lockfiles.
 - Immutable SHA pins for workflow actions.
 - CI and security automation, Dependabot, issue/PR templates and agent governance.
@@ -17,8 +18,7 @@ See [G0 verification evidence](G0-EVIDENCE.md) and [technical debt register](../
 
 ## Remaining G0 acceptance
 
-1. Owner explicitly selects and approves the project licence. No licence is inferred or added; package remains `UNLICENSED`.
-2. Owner reviews the evidence and explicitly accepts G0.
+1. Owner reviews the evidence and explicitly accepts G0.
 
 Dependency Review is configured for future pull requests; enable GitHub's Dependency Graph in repository settings for that check. No PR is currently open, so the PR-specific action has not yet run.
 
