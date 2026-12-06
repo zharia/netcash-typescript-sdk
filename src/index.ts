@@ -12,4 +12,8 @@ export {
   parsePayNowServiceKey,
   parseSoftwareVendorKey,
 } from './credentials/credentials.js';
-export type { MerchantToken, PayNowServiceKey, SoftwareVendorKey } from './credentials/credentials.js';
+export type {
+  MerchantToken,
+  PayNowServiceKey,
+  SoftwareVendorKey,
+} from './credentials/credentials.js';
