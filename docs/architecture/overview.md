@@ -7,7 +7,7 @@ The architecture models Netcash's actual integration surfaces. This is a small, 
 1. **Pay Now eCommerce:** construct an HTML form POST to Netcash's hosted page. Not JSON REST; the SDK does not submit it.
 2. **Scan to Pay:** construct the documented dynamic QR URL. QR image rendering is outside this package.
 3. **Notifications:** parse form-urlencoded provider messages while keeping authenticity verification and merchant state transitions separate.
-4. **NIWS/SOAP:** separate candidate service family; outside P0.
+4. **NIWS/SOAP:** separate candidate service family; outside P0. If later approved, transport must be protocol-specific and injectable.
 
 ## Source-level modules
 
@@ -22,12 +22,16 @@ These are source-level boundaries, not separate packages. Keep implementation co
 
 ## Runtime model
 
-The core operations are pure transformations:
+The P0 operations are pure transformations:
 - validated merchant input → hosted form description;
 - validated QR input → encoded URL;
 - raw form-urlencoded pairs → parsed notification representation.
 
-No network transport, merchant persistence, browser navigation, payment fulfilment or settlement ledger is owned by the SDK.
+No network transport, merchant persistence, browser navigation, payment fulfilment or settlement ledger is owned by the P0 SDK.
+
+## Test/live configuration
+
+Netcash Test Mode is configured in the merchant's NetConnector account. A local SDK flag cannot switch or verify that remote setting. P0 must document the merchant-side setup, expose test/live limitations and avoid implying that a generated form is in test mode merely because a caller labels it so. Any future local mode metadata must be explicitly described as caller-declared, not remotely verified.
 
 ## Domain boundaries
 
