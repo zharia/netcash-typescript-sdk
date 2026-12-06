@@ -40,7 +40,7 @@ Primary sources and detailed source IDs are maintained in [the API source regist
 | Vault Service Key | Secret credential | Separate Vault context; outside P0 |
 | Test Mode | Merchant configuration | NetConnector setting; a local flag cannot prove live readiness |
 
-Credential types must be distinct in TypeScript even where wire values are all strings. Secrets must not appear in browser bundles, generated checkout fields must be handled as sensitive output, and credentials must be redacted from diagnostics.
+Credential types must be distinct in TypeScript even where wire values are all strings. The Pay Now service key is necessarily transmitted in the hosted checkout form to Netcash; therefore it must be treated as sensitive form output, not embedded in application JavaScript bundles, logs, URLs, analytics or error messages. The SDK must not claim that the key can remain secret from the payer's browser during the documented form POST.
 
 ### 3.2 Payment intention, instruction and attempt
 
@@ -109,7 +109,7 @@ TransactionAccepted must remain a provider raw value. It must not be renamed to 
 ## 6. Security and operational invariants
 
 1. Hosted checkout only; do not collect PAN, CVV or sensitive authentication data.
-2. Keep purpose-bound credentials out of browser bundles and logs.
+2. Keep purpose-bound credentials out of application bundles, logs, analytics and URLs. The Pay Now key is necessarily present in the hosted form POST payload and must be handled as sensitive form output.
 3. Fixed documented Netcash hosts only; use standards-compliant URL encoding without claiming undocumented decoding behaviour.
 4. No automatic retries of financial initiation.
 5. No browser-return-only payment confirmation.
