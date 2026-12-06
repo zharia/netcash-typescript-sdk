@@ -6,7 +6,7 @@
 
 ## Review scope
 
-Reviewed every TypeScript source module, public export, runtime test suite, security/quality policy, package manifest and CI/security workflow. Added a P0 threat model, consumer integration guidance, sandbox evidence plan and end-to-end architecture diagram.
+Reviewed every TypeScript source module, public export, runtime test suite, security/quality policy, package manifest and CI/security workflow. Added a P0 threat model, consumer integration guidance, sandbox evidence plan and end-to-end architecture diagram. Prepared a consolidated Netcash clarification dossier; it has not yet been submitted.
 
 ## Positive controls
 
@@ -99,12 +99,22 @@ Reviewed every TypeScript source module, public export, runtime test suite, secu
 
 ## Current verification evidence
 
+### Pre-merge evidence
+
 - CI run [47685723760](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47685723760) passed formatting, lint, strict typecheck, build, all 24 runtime tests, package dry-run and dependency audit.
 - Security run [47685723739](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47685723739) passed Gitleaks.
 - Nix run [47684614763](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47684614763) passed on all three retained platforms: `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
-- A newer Nix run is in progress; its Linux jobs passed and aarch64-darwin was queued at last inspection.
 - `x86_64-darwin` was removed from the CI matrix due hosted runner resource availability; it remains a declared flake system. Historical M001/G0 evidence covers all four systems.
-- These checks validate code/build/security hygiene, not Netcash interoperability.
+
+### Post-merge evidence
+
+- Merge commit [c523b9aa8768bf4a14969f099f40fcbfc72ab63c](https://github.com/zharia/netcash-typescript-sdk/commit/c523b9aa8768bf4a14969f099f40fcbfc72ab63c) merged via PR #8.
+- Post-merge CI [47686538901](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47686538901): passed; Verify (Node 24) job succeeded.
+- Post-merge Security [47686538883](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47686538883): passed Gitleaks; Dependency Review was skipped for the push event as configured.
+- Development was fast-forwarded to the main merge commit without force.
+- The [Netcash clarification dossier](netcash-clarification-dossier.md) consolidates 27 precise questions. It is prepared but not submitted; no provider response is claimed.
+
+These checks validate code/build/security hygiene, not Netcash interoperability.
 
 ## G4 disposition
 
@@ -112,6 +122,6 @@ Reviewed every TypeScript source module, public export, runtime test suite, secu
 
 ## M009-S001 progress
 
-Completed: source/API audit, trust-boundary review, threat model, consumer integration guidance, architecture diagram, sandbox evidence plan, explicit P0 scope boundary, package manifest/tarball review and CI package dry-run.
+Completed: source/API audit, trust-boundary review, threat model, consumer integration guidance, architecture diagram, sandbox evidence plan, explicit P0 scope boundary, package manifest/tarball review, CI package dry-run, post-merge CI/Security verification, development branch synchronisation and Netcash clarification dossier preparation.
 
-Outstanding: obtain Netcash callback and wire-contract clarification; execute controlled sandbox cases; complete G4 evidence and G5 release checklist. No production-readiness claim is made.
+Outstanding: submit the provider clarification dossier; obtain Netcash callback and wire-contract clarification; execute controlled sandbox cases; complete G4 evidence and G5 release checklist. No production-readiness claim is made.
