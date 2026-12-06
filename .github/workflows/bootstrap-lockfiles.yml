@@ -34,6 +34,12 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
+      - name: Install locked dependencies without lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Apply repository formatting
+        run: pnpm format
+
       - name: Generate pnpm lockfile
         if: hashFiles('pnpm-lock.yaml') == ''
         run: pnpm install --lockfile-only --ignore-scripts
@@ -50,14 +56,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add pnpm-lock.yaml flake.lock
+          git add -A
           if git diff --cached --quiet; then
             echo "No lockfile changes were generated."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(toolchain): add reproducible dependency lockfiles"
+          git commit -m "chore(toolchain): lock dependencies and apply formatting"
           git push origin HEAD:development
 
   verify:
