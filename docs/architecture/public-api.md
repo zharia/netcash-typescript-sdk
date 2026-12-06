@@ -17,7 +17,7 @@
 
 ## 2. Proposed public surface
 
-The proposed amount type is an object with currency fixed to ZAR and a decimal-string value. The value is never a JavaScript number.
+The proposed amount type is an object with currency fixed to ZAR and a decimal-string value. The value is never a JavaScript number. Accept only unsigned decimal notation using ASCII digits and an optional decimal point; reject whitespace, signs, exponent notation and locale separators. Do not trim, round, pad or otherwise normalise the supplied value. Precision and range remain subject to NCQ-004/012.
 
 Pay Now credential input contains a branded PayNowServiceKey and SoftwareVendorKey. Scan to Pay input contains a branded MerchantToken and SoftwareVendorKey. The three branded string types are constructed through explicit runtime validation helpers and are not interchangeable at compile time.
 
@@ -60,14 +60,14 @@ The builder returns data; the consuming application renders a form and submits i
 
 ## 5. Notification parser surface
 
-The proposed FormFieldBag is a ReadonlyMap<string, readonly string[]> so duplicate keys remain visible.
+The proposed FormFieldBag is a readonly array of readonly [name, value] pairs. This preserves duplicate keys and original field order while remaining JSON-serialisable.
 
 ParsedPayNowNotification contains:
-- all fields as a duplicate-preserving field bag;
+- all fields as a duplicate-preserving ordered pair list;
 - optional raw lexical values for TransactionAccepted, Reference, RequestTrace, Amount, Method and Reason;
-- unknown fields as a separate field bag.
+- unknown fields as a separate ordered pair list.
 
-Proposed function: parsePayNowNotification(input: string | URLSearchParams): ParsedPayNowNotification.
+Proposed function: parsePayNowNotification(input: string | URLSearchParams): ParsedPayNowNotification. For string input, percent-decoding must be strict and malformed escape sequences must produce NetcashParseError; URLSearchParams input is already decoded by the platform.
 
 The parser must:
 - preserve duplicate keys and unknown fields;
