@@ -17,11 +17,57 @@
 
 ## 2. Proposed public surface
 
-The proposed amount type is an object with currency fixed to ZAR and a decimal-string value. The value is never a JavaScript number. Accept only unsigned decimal notation using ASCII digits and an optional decimal point; reject whitespace, signs, exponent notation and locale separators. Do not trim, round, pad or otherwise normalise the supplied value. Precision and range remain subject to NCQ-004/012.
+The proposed amount type is an object with currency fixed to ZAR and a decimal-string value. The value is never a JavaScript number.
+
+Proposed public type shapes:
+
+    export type PayNowServiceKey = string & { readonly __brand: "PayNowServiceKey" };
+    export type SoftwareVendorKey = string & { readonly __brand: "SoftwareVendorKey" };
+    export type MerchantToken = string & { readonly __brand: "MerchantToken" };
+
+    export interface ZARAmount {
+      readonly currency: "ZAR";
+      readonly value: string;
+    }
+
+    export interface HostedFormField {
+      readonly name: string;
+      readonly value: string;
+    }
+
+    export interface HostedCheckoutForm {
+      readonly action: "https://paynow.netcash.co.za/site/paynow.aspx";
+      readonly method: "POST";
+      readonly target: "_top";
+      readonly encoding: "application/x-www-form-urlencoded";
+      readonly fields: readonly HostedFormField[];
+    }
+
+Credential constructors are explicit runtime parsers: parsePayNowServiceKey(value), parseSoftwareVendorKey(value), and parseMerchantToken(value). They validate only constraints supported by evidence (36-character key shape and GUID token shape); they must not assume an undocumented alphabet for the AN fields. The branded values are compile-time distinctions, not a substitute for runtime validation. Accept only unsigned decimal notation using ASCII digits and an optional decimal point; reject whitespace, signs, exponent notation and locale separators. Do not trim, round, pad or otherwise normalise the supplied value. Precision and range remain subject to NCQ-004/012.
 
 Pay Now credential input contains a branded PayNowServiceKey and SoftwareVendorKey. Scan to Pay input contains a branded MerchantToken and SoftwareVendorKey. The three branded string types are constructed through explicit runtime validation helpers and are not interchangeable at compile time.
 
 The checkout input contains credentials, unique merchant reference, description, exact amount, optional payer email/mobile and optional three-element extra-data tuple.
+
+    export interface PayNowCheckoutInput {
+      readonly credentials: {
+        readonly serviceKey: PayNowServiceKey;
+        readonly softwareVendorKey: SoftwareVendorKey;
+      };
+      readonly reference: string;
+      readonly description: string;
+      readonly amount: ZARAmount;
+      readonly payer?: { readonly email?: string; readonly mobile?: string };
+      readonly extra?: readonly [string?, string?, string?];
+    }
+
+    export interface ScanToPayInput {
+      readonly merchantToken: MerchantToken;
+      readonly softwareVendorKey: SoftwareVendorKey;
+      readonly reference: string;
+      readonly amount: ZARAmount;
+      readonly extra?: readonly [string?, string?, string?];
+    }
 
 The checkout result is a serialisable object containing:
 - action fixed to https://paynow.netcash.co.za/site/paynow.aspx;
