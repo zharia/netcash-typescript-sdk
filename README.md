@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. The initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR integrations.
 
-> **Project status: M001 accepted; M002 research complete and awaiting G1 owner decision.** No payment operation is production-ready.
+> **Project status: M001 accepted; M002 G1 accepted; M003 design package prepared for G2.** No payment operation is production-ready.
 
 ## Project principles
 
@@ -12,7 +12,7 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 - Validate untrusted inputs and provider responses at boundaries.
 - Preserve payment state distinctions; an accepted request is not proof of authorisation, processing or settlement.
 - Never automatically retry a financial mutation unless Netcash documents safe idempotency for that operation and implementation proves it.
-- Keep secrets, cardholder data and authentication material out of logs, fixtures, errors and commits.
+- Keep secrets, cardholder data and authentication material out of logs, fixtures and commits.
 
 ## Initial service scope
 
@@ -22,7 +22,7 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 ## Development status
 
-M001 was formally accepted following owner review of G0 evidence. M002 official-document research and draft contract capture are complete; the G1 decision is pending. Research identified provider-document inconsistencies and unresolved callback security/QR constraints. No payment endpoints or SDK operations have been implemented. See the [M002 research report](milestones/M002/README.md) and [G1 decision record](milestones/M002/G1-REVIEW.md).
+M001 bootstrap and governance was formally accepted. M002 official-document research and draft contract capture was accepted by the owner on 2026-12-06 (G1). M003 has produced an updated ontology, source-level architecture and proposed public API; its G2 design review is prepared. Research identified provider-document inconsistencies and unresolved callback security/QR constraints. No payment endpoints or SDK operations have been implemented. See the [M002 research report](milestones/M002/README.md), [M002 G1 decision](milestones/M002/G1-REVIEW.md) and [M003 design report](milestones/M003/README.md).
 
 ## Project tracking
 
@@ -32,6 +32,7 @@ The repository is the sole source of truth for project work, decisions, blockers
 
 - [Project charter](docs/project-charter.md)
 - [Architecture principles](docs/architecture/overview.md)
+- [Proposed public API](docs/architecture/public-api.md)
 - [Domain ontology](docs/ontology/README.md)
 - [Security requirements](docs/security/README.md)
 - [Quality gates and guards](docs/quality/README.md)
