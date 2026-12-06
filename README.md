@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. The initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR integrations.
 
-> **Project status: bootstrap implementation in progress.** The repository now contains the initial TypeScript package configuration, quality scripts, CI/security workflows and development environment definitions. G0 is not yet accepted: generated dependency/Nix locks, clean-checkout verification, CI evidence and owner licence confirmation remain outstanding. No payment operation is production-ready.
+> **Project status: M001 engineering foundation complete; formal G0 acceptance pending.** The repository includes its pinned dependency and Nix locks, reproducible development environment, CI/security workflows and verification evidence. Apache License 2.0 has been selected and applied. No payment operation is production-ready.
 
 ## Project principles
 
@@ -22,7 +22,7 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 ## Development status
 
-The repository foundation is being implemented under [M001](milestones/M001/README.md). M002 API contract work remains gated on G0 acceptance. Do not implement undocumented behaviour.
+The repository foundation is implemented under [M001](milestones/M001/README.md). M001 engineering checks have passed; formal G0 acceptance remains an owner-controlled gate. M002 API contract work remains blocked until that acceptance is explicit. Do not implement undocumented behaviour.
 
 ## Documentation
 
@@ -37,6 +37,7 @@ The repository foundation is being implemented under [M001](milestones/M001/READ
 - [AI agent instructions](AGENTS.md)
 - [Netcash source register](docs/api/source-register.md)
 - [Technical debt register](TECHNICAL_DEBT.md)
+- [G0 verification evidence](milestones/M001/G0-EVIDENCE.md)
 
 ## Independence and trademarks
 
@@ -44,4 +45,4 @@ This is an independent community SDK. It is not an official Netcash product and 
 
 ## Licence
 
-Licence selection is pending project-owner confirmation. No licence grant is made by this bootstrap.
+This project is licensed under the [Apache License, Version 2.0](LICENSE).
