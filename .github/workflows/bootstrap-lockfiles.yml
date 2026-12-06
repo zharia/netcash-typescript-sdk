@@ -106,8 +106,8 @@ jobs:
 
       - name: Verify Nix development shell
         run: |
-          nix develop --command node --version
-          nix develop --command corepack pnpm --version
+          nix develop --command node --version | grep -Fx "v24.18.0"
+          nix develop --command corepack pnpm --version | grep -Fx "10.12.1"
 
   nix-platform-matrix:
     name: Nix shell (${{ matrix.system }})
@@ -142,5 +142,5 @@ jobs:
 
       - name: Verify development shell
         run: |
-          nix develop --command node --version
-          nix develop --command corepack pnpm --version
+          nix develop --command node --version | grep -Fx "v24.18.0"
+          nix develop --command corepack pnpm --version | grep -Fx "10.12.1"
