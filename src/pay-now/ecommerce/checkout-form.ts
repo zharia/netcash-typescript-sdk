@@ -65,9 +65,7 @@ export interface HostedCheckoutForm {
 /**
  * Prepare a Netcash-hosted checkout form. This function performs no network or browser action.
  */
-export function createPayNowCheckoutForm(
-  input: PayNowCheckoutInput,
-): HostedCheckoutForm {
+export function createPayNowCheckoutForm(input: PayNowCheckoutInput): HostedCheckoutForm {
   const parsed = parseInput(checkoutInputSchema, input, 'checkout');
   const fields: Record<string, string> = {
     M1: parsed.serviceKey,
