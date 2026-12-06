@@ -1,8 +1,9 @@
 # M002 — Netcash API Research and Contract Discovery
 
-**Status:** Research complete; G1 owner decision pending  
+**Status:** Accepted — G1 passed  
 **Prerequisite:** M001 accepted / G0 passed  
-**Research snapshot:** 2026-12-06
+**Research snapshot:** 2026-12-06  
+**Owner acceptance:** 2026-12-06
 
 ## Objective
 
@@ -29,20 +30,8 @@ Establish evidence-backed wire contracts for Pay Now eCommerce (card and Instant
 - [Known limitations](../../docs/api/known-limitations.md)
 - [G1 review record](G1-REVIEW.md)
 
-## Findings that constrain design
+## Gate result
 
-1. Pay Now eCommerce is browser HTML form POST, not JSON REST.
-2. Scan to Pay is URL construction plus QR encoding; static/offline QR is a separate operational mode.
-3. Notify is the preferred asynchronous status/reconciliation channel; browser returns are not payment proof.
-4. Documentation has field optionality, casing, Budget and method-code inconsistencies.
-5. Callback authenticity, replay protection, acknowledgement and retry timing are not defined in reviewed public docs.
-6. QR amount/reference constraints and URL encoding requirements are not defined.
-7. Some payment methods (QR wallets, Bank EFT, SCode retail) are documented as live-only in Test Mode.
+**G1 accepted by the owner on 2026-12-06.** M003 ontology and public API design is authorised. The accepted research package remains documentation-backed; contracts are drafts rather than verified wire specifications. No sandbox or live transaction was executed.
 
-## Gate assessment
-
-Documentation-level discovery is complete and unknowns are explicitly registered. Contracts are **drafts**, not verified wire specifications. No sandbox or live transactions were executed; no callback authenticity mechanism has been established.
-
-G1 is ready for owner decision. The decision record, review criteria and explicit residual risks are maintained in [G1-REVIEW.md](G1-REVIEW.md). The owner may accept the research package for M003 design while retaining the listed unknowns as implementation blockers, or request specific corrections. This is not an invitation to implement payment operations.
-
-No endpoint implementation is authorised by M002 research alone.
+Unresolved provider questions remain open in the [limitations register](../../docs/api/known-limitations.md). Acceptance does not silently close them or authorise production payment operations.
