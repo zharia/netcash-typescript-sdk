@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. The initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR integrations.
 
-> **Project status: M001 accepted; M002 API contract research is ready to begin.** The repository includes its pinned dependency and Nix locks, reproducible development environment, CI/security workflows and verified foundation. Apache License 2.0 is applied. No payment operation is production-ready.
+> **Project status: M001 accepted; M002 contract research complete and submitted for G1 owner review.** No payment operation is production-ready.
 
 ## Project principles
 
@@ -11,18 +11,18 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 - Keep wire contracts distinct from ergonomic TypeScript APIs.
 - Validate untrusted inputs and provider responses at boundaries.
 - Preserve payment state distinctions; an accepted request is not proof of authorisation, processing or settlement.
-- Never automatically retry a financial mutation unless Netcash documents safe idempotency for that operation and the implementation proves it.
+- Never automatically retry a financial mutation unless Netcash documents safe idempotency for that operation and implementation proves it.
 - Keep secrets, cardholder data and authentication material out of logs, fixtures, errors and commits.
 
 ## Initial service scope
 
-**P0:** Pay Now eCommerce integration for card, Instant EFT and Scan to Pay / QR, including redirect/session construction and documented return/postback handling.
+**P0:** Pay Now eCommerce for card, Instant EFT and Scan to Pay / QR, including redirect/session construction and documented return/postback handling.
 
-**Candidate extensions:** payment requests, refunds, tokenisation, recurring payments and reconciliation, only after contract discovery establishes that they can be added without compromising the core design. NIWS SOAP services and other Netcash product families are separately assessed; they are not presumed to belong in the initial package.
+**Candidate extensions:** payment requests, refunds, tokenisation, recurring payments and reconciliation only after contract discovery and scope approval. NIWS SOAP services and other Netcash product families are separately assessed.
 
 ## Development status
 
-M001 has been formally accepted following owner review of its G0 verification evidence. M002 is authorised to begin with authoritative Netcash API contract research. Do not implement undocumented behaviour or treat browser returns as proof of payment.
+M001 was formally accepted following owner review of G0 evidence. M002 official-document research and draft contract capture are complete; G1 owner review is pending. Research identified provider-document inconsistencies and unresolved callback security/QR constraints. No payment endpoints or SDK operations have been implemented. See the [M002 research report](milestones/M002/README.md).
 
 ## Documentation
 
@@ -36,12 +36,14 @@ M001 has been formally accepted following owner review of its G0 verification ev
 - [Roadmap](milestones/roadmap.md)
 - [AI agent instructions](AGENTS.md)
 - [Netcash source register](docs/api/source-register.md)
-- [Technical debt register](TECHNICAL_DEBT.md)
+- [API coverage matrix](docs/api/coverage-matrix.md)
+- [Known API limitations](docs/api/known-limitations.md)
+- [Contract archive](contracts/README.md)
 - [G0 verification evidence](milestones/M001/G0-EVIDENCE.md)
 
 ## Independence and trademarks
 
-This is an independent community SDK. It is not an official Netcash product and is not affiliated with, endorsed by or sponsored by Netcash. Netcash and related marks belong to their respective owners. The SDK's purpose is to integrate with documented Netcash services.
+This is an independent community SDK. It is not an official Netcash product and is not affiliated with, endorsed by or sponsored by Netcash. Netcash and related marks belong to their respective owners.
 
 ## Licence
 

@@ -1,18 +1,38 @@
 # Known API Limitations and Open Questions
 
-Unknown means insufficient evidence, not necessarily unsupported.
+Unknown means insufficient evidence, not necessarily unsupported. Status as at 2026-12-06.
 
-| ID | Question | Impact | Evidence required | Status |
+| ID | Question / discrepancy | Impact | Evidence required | Status |
 |---|---|---|---|---|
-| NCQ-001 | Complete eCommerce POST fields, constraints, ordering and encoding | P0 | Current full guide and quick-start | Open |
-| NCQ-002 | Test-mode behaviour and simulatable methods | P0 | Official test guide and authorised test | Open |
-| NCQ-003 | Notify authenticity/signature mechanism | Critical | Full spec / Netcash confirmation | Open |
-| NCQ-004 | Duplicate/reference enforcement and replay | Financial safety | Contract and controlled test | Open |
-| NCQ-005 | Exact TransactionAccepted meaning and full notify fields | Lifecycle | Full notify contract | Open |
-| NCQ-006 | QR amount formatting, encoding and field constraints | P0 | QR spec and test vectors | Open |
-| NCQ-007 | QR notification authenticity and replay | Critical | Official specification | Open |
-| NCQ-008 | Browser return semantics for delayed methods | Lifecycle | Official guide and controlled test | Open |
-| NCQ-009 | Refund/tokenisation/subscription operation contracts | Candidate | WSDL and operation docs | Open |
-| NCQ-010 | Form fields only or optional HTML helper in SDK | API design | ADR after discovery | Open |
+| NCQ-001 | Form field casing: m1/m2 tables vs M1/M2 HTML samples | P0 interoperability | Controlled test / Netcash confirmation | Open |
+| NCQ-002 | Budget table Y/N vs prose compulsory Y | P0 interoperability | Confirmation / controlled N test | Open; use Y |
+| NCQ-003 | Optional-field table says “Yes” vs TOC TEST “No” | P0 validation | Netcash confirmation | Open; conservatively follow TOC TEST |
+| NCQ-004 | p4 decimal grammar, range, rounding and locale | Financial integrity | Specification and boundary tests | Open |
+| NCQ-005 | Allowed character set, whitespace, Unicode and trimming | Interoperability | Specification and encoding tests | Open |
+| NCQ-006 | Callback authenticity/signature/source verification | Critical security | Written guidance and controlled verification | Open; implementation blocker |
+| NCQ-007 | Callback acknowledgement and retry count/interval | Critical reliability | Written guidance and controlled failure test | Open |
+| NCQ-008 | Duplicate delivery, replay window and event ordering | Financial safety | Written guidance and replay test | Open |
+| NCQ-009 | TransactionAccepted lexical values and semantics | Lifecycle | Full schema and test evidence | Open |
+| NCQ-010 | Reason optionality on Notify | Parser compatibility | Confirmation; Notify Response vs Notify table | Open |
+| NCQ-011 | Method codes differ between eCommerce and Notify Response | Public API stability | Canonical current list from Netcash | Open; preserve raw |
+| NCQ-012 | QR Amount precision/range/format | Financial integrity | QR specification and boundary tests | Open |
+| NCQ-013 | QR P2 length and allowed characters | Correlation | QR specification and boundary tests | Open |
+| NCQ-014 | QR URL encoding, parameter order and case sensitivity | Interoperability | Controlled reserved/Unicode tests | Open |
+| NCQ-015 | QR Notify configuration: Token setup vs Pay Now Notify URL | Delivery | Netcash clarification and test | Open |
+| NCQ-016 | QR callback omits RequestTrace/Method in QR table | Parser compatibility | Confirmation / live sample | Open |
+| NCQ-017 | QR callback authenticity, replay and retry | Critical security | Written guidance and controlled test | Open |
+| NCQ-018 | QR wallets, Bank EFT and SCode retail listed live-only in Test Mode | Testability/cost | Owner-approved isolated live test plan | Documented constraint |
+| NCQ-019 | Default R100 new-service limit may hide card option | Onboarding | Merchant account configuration confirmation | Documented constraint |
+| NCQ-020 | RequestTrace lookup auth, schema, errors, limits and reliability | Reconciliation | Separate contract and controlled test | Candidate/open |
+| NCQ-021 | Credential validation cadence and NIWS_Partner details | Configuration lifecycle | Separate NIWS contract and scope approval | Candidate/open |
+| NCQ-022 | Applicability of unpaid-code catalogue to Pay Now checkout declines | Status semantics | Netcash confirmation; current page is general/debit-order focused | Excluded from checkout enum |
 
-Do not close questions using assumptions or third-party library behaviour.
+## Implementation blockers
+
+1. Do not claim callback authenticity until NCQ-006/017 are resolved.
+2. Do not publish a closed payment-method enum until NCQ-011 is resolved.
+3. Do not promise exact QR amount/reference validation until NCQ-012–014 are resolved.
+4. Synthetic fixtures are not sandbox evidence.
+5. Do not expose tokenisation, subscriptions or RequestTrace lookup in P0 without separate design and approval.
+
+M002 can be reviewed with these uncertainties explicitly carried forward. They must not be silently closed during implementation.

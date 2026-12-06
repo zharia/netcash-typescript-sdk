@@ -1,18 +1,21 @@
 # API Coverage Matrix
 
-No operations are implemented at bootstrap.
+No operations are implemented. M002 contract discovery is complete at documentation-evidence level; sandbox verification and critical security details remain outstanding.
 
-| Capability | Protocol | Discovery | Contract | Implementation | Tests | Release |
+| Capability | Protocol | Discovery | Contract artifact | Implementation | Tests / evidence | Release |
 |---|---|---|---|---|---|---|
-| Pay Now eCommerce form | HTML form POST | Identified | Pending | Not started | Not started | Blocked |
-| Card | Pay Now eCommerce | Identified | Pending | Not started | Not started | Blocked |
-| Instant EFT | Pay Now eCommerce | Identified | Pending | Not started | Not started | Blocked |
-| Scan to Pay QR URL | HTTPS URL construction | Identified | Pending | Not started | Not started | Blocked |
-| Notify/postback | HTTP callback | Identified | Pending | Not started | Not started | Blocked |
-| Payment request | Pay Now / NIWS | Candidate | Pending | Out of scope | N/A | Not committed |
-| Refunds | Pay Now NIWS | Candidate | Pending | Out of scope | N/A | Not committed |
-| Tokenisation | Vault | Candidate | Pending | Out of scope | N/A | Not committed |
-| Subscriptions | Pay Now NIWS | Candidate | Pending | Out of scope | N/A | Not committed |
-| Reconciliation | Statements/reports | Candidate | Pending | Out of scope | N/A | Not committed |
+| Pay Now eCommerce form | HTML form POST | Complete from official docs | Draft complete | Not started | Synthetic fixture only; casing/Budget/amount tests pending | Blocked |
+| Card hosted checkout | Pay Now eCommerce | Complete from official docs | Draft complete | Not started | Test-mode examples documented; no sandbox run | Blocked |
+| Instant EFT hosted checkout | Pay Now eCommerce | Complete with method-code drift | Draft complete | Not started | Selected EFT methods testable; no sandbox run | Blocked |
+| Scan to Pay dynamic QR URL | HTTPS URL construction | Complete from official docs | Draft complete | Not started | Synthetic fixture only; encoding/limits/live-only wallets unresolved | Blocked |
+| Static/offline QR | MerchantToken-only QR URL | Identified | Deferred | Not started | No reconciliation test | Out of P0 |
+| Notify parsing | Form-urlencoded callback | Field inventory complete; schema drift remains | Draft complete | Not started | Synthetic fixtures only; auth/replay/ack unresolved | Blocked |
+| Accept/Decline/Redirect | Form-urlencoded browser POST | Complete from official docs | Draft complete | Not started | Synthetic fixture only; never payment proof | Blocked |
+| RequestTrace status lookup | HTTP GET returning JSON | Identified | Incomplete | Not started | No auth/error schema verification | Candidate |
+| Payment request | Pay Now / NIWS | Candidate | Not started | Out of scope | N/A | Not committed |
+| Refunds | Pay Now NIWS | Candidate | Not started | Out of scope | N/A | Not committed |
+| Tokenisation | Vault | Candidate | Not started | Out of scope | N/A | Not committed |
+| Subscriptions | Pay Now NIWS | Candidate | Not started | Out of scope | N/A | Not committed |
+| Reconciliation | Statements/reports | Candidate | Not started | Out of scope | N/A | Not committed |
 
-Keep discovery, contract, implementation, tests and release distinct.
+Discovery, contract, implementation, tests and release are distinct. A documented example is not a verified integration test.
