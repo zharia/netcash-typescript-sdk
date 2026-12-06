@@ -7,7 +7,7 @@ Statuses: Proposed -> Ready -> In progress -> In review -> Accepted. Acceptance 
 | M001 | Bootstrap and governance | Reproducible environment, CI, standards, agent governance | None | **Accepted — G0 signed off 2026-12-06** |
 | M002 | Netcash API research | Authoritative Pay Now card/EFT/QR contracts and lifecycle | M001 | **Accepted — G1 signed off 2026-12-06** |
 | M003 | Ontology and public API | Approve provider-specific model and ergonomic API | M002 G1 | **Accepted — G2 signed off 2026-12-06** |
-| M004 | Core SDK infrastructure | Config, errors, validation, protocol helpers, build/test | M003 G2 | **In progress — M004-S001** |
+| M004 | Core SDK infrastructure | Config, errors, validation, protocol helpers, build/test | M003 G2 | **In review — implementation and Linux CI/security complete; Darwin matrix pending** |
 | M005 | Pay Now eCommerce | Card and Instant EFT hosted form | M002-M004 | Proposed |
 | M006 | Scan to Pay / QR | QR URL builder and documented notify support | M002-M004 | Proposed |
 | M007 | Notifications and lifecycle | Safe callback parsing and guidance | M002-M006 | Proposed |

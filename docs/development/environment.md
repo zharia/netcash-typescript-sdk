@@ -33,16 +33,20 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm verify
 ```
 
-The Linux x86_64 environment has passed the frozen install, full verification, high-severity dependency audit, Nix flake check and Nix development-shell checks. Other declared Nix systems still require validation; see [M001 G0 evidence](../../milestones/M001/G0-EVIDENCE.md).
+## Platform verification
+
+M001/G0 verified `nix flake check` and the exact Node.js/pnpm development toolchain on all four declared systems: `x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`. See [M001 G0 evidence](../../milestones/M001/G0-EVIDENCE.md).
+
+M004 reruns the matrix against implementation changes. Its latest workflow passed both Linux jobs; the Darwin jobs were queued at the last recorded check. See [M004 verification](../../milestones/M004/README.md). A queued job is not counted as a pass.
 
 ## Scripts
 
 - `pnpm format` / `pnpm format:check`
 - `pnpm lint`
 - `pnpm typecheck`
-- `pnpm test`
+- `pnpm test` — runtime tests consume the built `dist` package; run `pnpm build` first when invoking this script independently.
 - `pnpm build`
 - `pnpm audit`
-- `pnpm verify`: aggregate mandatory checks
+- `pnpm verify`: aggregate mandatory checks in order, including build before runtime tests.
 
 No live Netcash credentials are required for these checks.

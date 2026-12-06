@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. Initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR.
 
-> **Project status: M001 and M002 accepted; M003 G2 accepted; M004 core infrastructure in progress.** No payment operation is production-ready.
+> **Project status: M001–M003 accepted; M004 implementation complete, final current-head Darwin Nix checks pending.** No payment operation is production-ready.
 
 ## Project principles
 
@@ -22,7 +22,7 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 ## Development status
 
-M001 bootstrap and governance is accepted (G0). M002 official-document research and contract capture is accepted (G1). M003 ontology, architecture and public API design is accepted (G2); M004 is implementing shared core primitives. Provider-document inconsistencies and unresolved callback security/QR constraints remain explicit. No payment operation is production-ready. See the [roadmap](milestones/roadmap.md), [M002 research](milestones/M002/README.md), [M003 design](milestones/M003/README.md) and [M004 implementation](milestones/M004/README.md).
+M001 bootstrap and governance is accepted (G0). M002 official-document research and contract capture is accepted (G1). M003 ontology, architecture and public API design is accepted (G2). M004 core errors, validation, exact money and purpose-bound credentials are implemented; CI and security passed, while current-head Darwin Nix jobs remain queued. Provider-document inconsistencies and unresolved callback security/QR constraints remain explicit. No payment operation is production-ready. See the [roadmap](milestones/roadmap.md), [M002 research](milestones/M002/README.md), [M003 design](milestones/M003/README.md) and [M004 implementation](milestones/M004/README.md).
 
 ## Project tracking
 
