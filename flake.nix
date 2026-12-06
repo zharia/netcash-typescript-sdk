@@ -10,10 +10,12 @@
         let pkgs = import nixpkgs { inherit system; };
         in {
           default = pkgs.mkShell {
-            packages = with pkgs; [ nodejs_24 pnpm_10 git ];
+            packages = with pkgs; [ nodejs_24 git ];
             shellHook = ''
+              export COREPACK_ENABLE_PROJECT_SPEC=1
               echo "Netcash TypeScript SDK"
-              echo "Use Node from .nvmrc and pnpm from package.json."
+              echo "Node is supplied by nixpkgs; Corepack selects pnpm@10.12.1 from package.json."
+              echo "Run: corepack pnpm install --frozen-lockfile"
             '';
           };
         });
