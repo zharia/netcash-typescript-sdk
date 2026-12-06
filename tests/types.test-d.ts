@@ -7,7 +7,9 @@ import type {
 
 type Assert<T extends true> = T;
 type IsAssignable<From, To> = [From] extends [To] ? true : false;
-type NotAssignable<From, To> = IsAssignable<From, To> extends false ? true : false;
+type NotAssignable<From, To> = IsAssignable<From, To> extends false
+  ? true
+  : false;
 
 export type PayNowKeyDiffersFromSoftwareVendorKey = Assert<
   NotAssignable<PayNowServiceKey, SoftwareVendorKey>
