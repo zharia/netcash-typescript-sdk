@@ -5,7 +5,10 @@
   "type": "module",
   "license": "UNLICENSED",
   "private": true,
-  "engines": { "node": ">=24.13.0 <25", "pnpm": "10.12.1" },
+  "engines": {
+    "node": ">=24.13.0 <25",
+    "pnpm": "10.12.1"
+  },
   "packageManager": "pnpm@10.12.1",
   "sideEffects": false,
   "exports": {
@@ -14,7 +17,11 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE*"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE*"
+  ],
   "scripts": {
     "clean": "node scripts/clean.mjs",
     "format": "prettier --write \"src/**/*.{ts,mjs}\" \"tests/**/*.{ts,mjs}\" \"*.{js,mjs,json,yml,yaml}\"",
@@ -26,7 +33,9 @@
     "audit": "pnpm audit --audit-level high",
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
-  "dependencies": { "zod": "3.25.67" },
+  "dependencies": {
+    "zod": "3.25.67"
+  },
   "devDependencies": {
     "@eslint/js": "9.28.0",
     "@types/node": "24.0.10",
