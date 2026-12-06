@@ -2,6 +2,8 @@
 
 - [Project charter](project-charter.md)
 - [Architecture](architecture/overview.md)
+- [Proposed public API](architecture/public-api.md)
+- [Architecture decision records](architecture/adr/README.md)
 - [Ontology](ontology/README.md)
 - [API source register](api/source-register.md)
 - [API coverage](api/coverage-matrix.md)
@@ -11,6 +13,7 @@
 - [Notification/lifecycle contract](../contracts/notification-lifecycle.md)
 - [Synthetic contract fixtures](../contracts/fixtures/README.md)
 - [M002 research report](../milestones/M002/README.md)
+- [M003 design report](../milestones/M003/README.md)
 - [Security](security/README.md)
 - [Quality gates and guards](quality/README.md)
 - [Development workflow](development/README.md)
