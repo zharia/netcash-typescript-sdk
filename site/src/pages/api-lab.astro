@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="API laboratory">
+  <div class="page"><header class="page-head"><div class="kicker">INTERACTIVE / 01</div><h1>API laboratory.</h1><p>Exercise the SDK's deterministic protocol builders and parser. Inputs stay in this browser tab; the lab does not call Netcash or initiate payment activity.</p></header>
+  <div class="callout"><strong>Local simulation only.</strong> This is a protocol-construction workbench, not a live payment gateway or sandbox verifier. The Pay Now service key is included in generated form fields, so treat output as sensitive. No submit-to-Netcash action is provided.</div>
+  <div class="tabs" role="tablist"><button class="tab" data-tab="checkout" aria-selected="true">Pay Now form</button><button class="tab" data-tab="qr" aria-selected="false">Scan to Pay URL</button><button class="tab" data-tab="notify" aria-selected="false">Notification parser</button></div>
+  <section class="panel" data-panel="checkout">
+    <h2>Hosted checkout form builder</h2><p class="notice">Constructs the form descriptor locally. Values are not sent anywhere.</p>
+    <div class="lab-grid"><div>
+      <div class="field"><label for="serviceKey">Pay Now service key (36 characters)</label><input id="serviceKey" type="password" autocomplete="off" spellcheck="false" placeholder="Enter test credential" /></div>
+      <div class="field"><label for="vendorKey">Software Vendor Key (36 characters)</label><input id="vendorKey" type="password" autocomplete="off" spellcheck="false" placeholder="Enter issued vendor key" /></div>
+      <div class="field"><label for="reference">Merchant reference (max 25)</label><input id="reference" value="ORDER-2026-001" /></div>
+      <div class="field"><label for="description">Description (max 50)</label><input id="description" value="Example order" /></div>
+      <div class="field"><label for="amount">Amount (decimal text)</label><input id="amount" value="125.00" inputmode="decimal" /></div>
+      <div class="field"><label for="email">Payer email (optional)</label><input id="email" type="email" /></div>
+      <div class="field"><label for="mobile">Payer mobile (10 digits, optional)</label><input id="mobile" inputmode="numeric" /></div>
+      <button class="button" id="buildCheckout" type="button">Build form descriptor</button><button class="tab" id="clearCheckout" type="button">Clear credentials</button><div class="status" id="checkoutStatus" aria-live="polite"></div>
+    </div><div><div class="kicker">GENERATED DESCRIPTOR</div><pre class="lab-output" id="checkoutOutput">Your form descriptor will appear here.</pre><p class="notice">Sensitive output is masked by default. Use the reveal toggle only when necessary.</p><label><input id="revealCheckout" type="checkbox" /> Reveal credential fields</label></div></div>
+  </section>
+  <section class="panel" data-panel="qr" hidden>
+    <h2>Dynamic Scan to Pay URL</h2><p class="notice">Builds the URL with standards-based query parameter encoding. Provider-side decoding remains unverified.</p>
+    <div class="lab-grid"><div>
+      <div class="field"><label for="merchantToken">Merchant Token</label><input id="merchantToken" type="password" autocomplete="off" /></div>
+      <div class="field"><label for="qrVendorKey">Software Vendor Key (36 characters)</label><input id="qrVendorKey" type="password" autocomplete="off" /></div>
+      <div class="field"><label for="qrAmount">Amount</label><input id="qrAmount" value="125.00" /></div>
+      <div class="field"><label for="qrReference">Reference</label><input id="qrReference" value="ORDER-2026-001" /></div>
+      <button class="button" id="buildQr" type="button">Build QR URL</button><div class="status" id="qrStatus" aria-live="polite"></div>
+    </div><div><div class="kicker">GENERATED URL</div><pre class="lab-output" id="qrOutput">Your URL will appear here.</pre><p class="notice">The lab does not generate a QR image, open this URL or initiate a payment.</p></div></div>
+  </section>
+  <section class="panel" data-panel="notify" hidden>
+    <h2>Form-urlencoded notification parser</h2><p class="notice">Preserves ordered pairs, duplicate keys and unknown fields. It does not authenticate the notification.</p>
+    <div class="field"><label for="notifyInput">Raw notification body</label><textarea id="notifyInput">Status=Accepted&amp;Reference=ORDER-1&amp;Reference=ORDER-1&amp;UnknownField=preserved</textarea></div>
+    <button class="button" id="parseNotify" type="button">Parse notification</button><div class="status" id="notifyStatus" aria-live="polite"></div><pre class="lab-output" id="notifyOutput">Parsed pairs will appear here.</pre>
+    <div class="callout">A parsed callback is still untrusted input. Never use parser output alone to fulfil an order or mark an invoice paid.</div>
+  </section>
+  </div>
+  <script is:inline>
+    const $ = (id) => document.getElementById(id);
+    document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b === button)));
+      document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== button.dataset.tab);
+    }));
+    const validText = (v, max, name) => { if (!v || [...v].length > max) throw new Error(name + ' is required and must be at most ' + max + ' characters.'); return v; };
+    const validKey = (v, name) => { if (v.length !== 36) throw new Error(name + ' must contain exactly 36 characters.'); return v; };
+    const validAmount = v => { if (!/^\d+(?:\.\d+)?$/.test(v)) throw new Error('Amount must be decimal text, for example 125.00.'); return v; };
+    $('buildCheckout').addEventListener('click', () => {
+      try {
+        const serviceKey = validKey($('serviceKey').value, 'Service key');
+        const vendorKey = validKey($('vendorKey').value, 'Software Vendor Key');
+        const fields = {M1:serviceKey,M2:vendorKey,p2:validText($('reference').value,25,'Reference'),p3:validText($('description').value,50,'Description'),p4:validAmount($('amount').value),Budget:'Y',submit:'PAY'};
+        if ($('email').value) fields.m9 = validText($('email').value,100,'Email');
+        if ($('mobile').value) { if (!/^\d{10}$/.test($('mobile').value)) throw new Error('Mobile must contain exactly 10 digits.'); fields.m11 = $('mobile').value; }
+        const visible = {...fields}; if (!$('revealCheckout').checked) { visible.M1='[REDACTED]'; visible.M2='[REDACTED]'; }
+        $('checkoutOutput').textContent = JSON.stringify({action:'https://paynow.netcash.co.za/site/paynow.aspx',method:'POST',target:'_top',encodingType:'application/x-www-form-urlencoded',fields:visible},null,2);
+        $('checkoutStatus').textContent = 'Descriptor constructed locally. No request sent.';
+      } catch (error) { $('checkoutStatus').textContent = error.message; $('checkoutOutput').textContent = ''; }
+    });
+    $('clearCheckout').addEventListener('click', () => { ['serviceKey','vendorKey'].forEach(id => $(id).value=''); $('checkoutOutput').textContent='Cleared.'; $('checkoutStatus').textContent='Credential inputs cleared.'; });
+    $('buildQr').addEventListener('click', () => {
+      try {
+        const token = $('merchantToken').value; if (!token) throw new Error('Merchant Token is required.');
+        const vendor = validKey($('qrVendorKey').value,'Software Vendor Key');
+        const amount = validAmount($('qrAmount').value);
+        const ref = validText($('qrReference').value,999,'Reference');
+        const url = new URL('https://paynow.netcash.co.za/Site/PayNowQR.aspx');
+        url.searchParams.set('MerchantToken',token); url.searchParams.set('M2',vendor); url.searchParams.set('Amount',amount); url.searchParams.set('P2',ref);
+        $('qrOutput').textContent = url.toString(); $('qrStatus').textContent = 'URL constructed locally. No request sent.';
+      } catch(error) { $('qrStatus').textContent=error.message; $('qrOutput').textContent=''; }
+    });
+    $('parseNotify').addEventListener('click', () => {
+      try {
+        const body=$('notifyInput').value; const pairs=[];
+        if(body.length) for(const segment of body.split('&')) { if(!segment) continue; const i=segment.indexOf('='); const decode=s=>decodeURIComponent(s.replace(/\+/g,' ')); pairs.push([decode(i<0?segment:segment.slice(0,i)),decode(i<0?'':segment.slice(i+1))]); }
+        $('notifyOutput').textContent=JSON.stringify({pairs},null,2); $('notifyStatus').textContent=pairs.length+' ordered pairs parsed. Authenticity not assessed.';
+      } catch(error) { $('notifyStatus').textContent='Malformed form-urlencoded input: '+error.message; $('notifyOutput').textContent=''; }
+    });
+  </script>
+</Base>
