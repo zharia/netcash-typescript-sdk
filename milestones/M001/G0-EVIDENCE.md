@@ -24,9 +24,9 @@ Supported Nix systems verified on GitHub-hosted runners:
 
 ## Verification runs
 
-- [CI — successful](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47671919895)
+- [CI — successful](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47672122191)
 - [Nix platform matrix — successful](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47671335249)
-- [Security — successful](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47672035162)
+- [Security — successful](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47672122222)
 
 The successful CI run performed:
 
