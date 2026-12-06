@@ -15,7 +15,7 @@ The assessment is complete. Current P0 remains unchanged:
 - Dynamic Scan to Pay QR.
 - Notification syntax parsing only.
 
-The highest-value future candidate is Netcash Statement reconciliation, which should receive a separate design and owner-approval gate. Payment Requests/CreateInvoice and refunds are deferred. Subscriptions and tokenisation/Vault remain deferred due lifecycle, testability and security concerns. Other NIWS product families are outside this SDK's current domain.
+Statement reconciliation was identified as potentially valuable, but is **out of scope for this SDK** and recorded only as potential future work. It is not an active roadmap item or implementation commitment. Payment Requests/CreateInvoice, refunds, subscriptions, tokenisation/Vault, RequestTrace and other NIWS product families are also outside the present scope.
 
 ## Deliverables
 
@@ -28,4 +28,4 @@ The highest-value future candidate is Netcash Statement reconciliation, which sh
 
 ## Acceptance boundary
 
-M008 accepts research and prioritisation only. It authorises no new payment-service implementation. Any NIWS expansion requires explicit owner approval, protocol-specific SOAP/NIF design, contract evidence and test-mode verification.
+M008 accepts research only. It authorises no new payment-service implementation. Any future scope change requires an explicit owner decision and separate architecture/design gate. NIWS SOAP/NIF work is not implicitly included.
