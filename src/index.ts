@@ -24,3 +24,8 @@ export {
 export type { HostedCheckoutForm, PayNowCheckoutInput } from './pay-now/ecommerce/checkout-form.js';
 export { createScanToPayUrl, SCAN_TO_PAY_ACTION } from './pay-now/scan-to-pay/qr-url.js';
 export type { ScanToPayInput } from './pay-now/scan-to-pay/qr-url.js';
+export { parsePayNowNotification } from './notifications/parse-notification.js';
+export type {
+  ParsedPayNowNotification,
+  PayNowNotificationPair,
+} from './notifications/parse-notification.js';
