@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="A more exact way to integrate payments" description="An independent, strongly typed TypeScript SDK for selected Netcash payment services.">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">OPEN SOURCE · TYPESCRIPT · SOUTH AFRICA</div>
+      <h1>Payments deserve<br/>better <em>foundations.</em></h1>
+      <p class="hero-copy">A provider-specific TypeScript SDK for Netcash payment services — built around explicit contracts, exact money, disciplined validation and an honest account of what software can and cannot prove.</p>
+      <div class="actions"><a class="button" href="/netcash-typescript-sdk/guide/">Explore the developer guide ↗</a><a class="button secondary" href="/netcash-typescript-sdk/api-lab/">Open API laboratory</a></div>
+      <p class="notice">M009 production assurance is in progress. The SDK is not production-ready; payment operations remain gated on provider evidence and security findings.</p>
+    </div>
+    <div class="hero-art" aria-label="Diagram showing merchant application, typed SDK and Netcash protocols">
+      <div class="orbit"></div>
+      <svg class="diagram" viewBox="0 0 360 300" role="img" aria-label="Merchant application connects through the SDK to distinct Netcash protocols">
+        <rect class="node" x="98" y="8" width="164" height="54" rx="5"/><text x="180" y="30" text-anchor="middle">MERCHANT APP</text><text class="accent" x="180" y="47" text-anchor="middle">Your domain · Your ledger</text>
+        <path class="signal" d="M180 62V112"/>
+        <rect class="node" x="75" y="112" width="210" height="68" rx="5"/><text x="180" y="139" text-anchor="middle">NETCASH SDK</text><text class="accent" x="180" y="158" text-anchor="middle">Typed · Validated · Explicit</text>
+        <path class="signal" d="M180 180V210M180 210H62V234M180 210V234M180 210H298V234"/>
+        <rect class="node" x="4" y="234" width="116" height="52" rx="4"/><text x="62" y="255" text-anchor="middle">PAY NOW</text><text x="62" y="271" text-anchor="middle">Form POST</text>
+        <rect class="node" x="122" y="234" width="116" height="52" rx="4"/><text x="180" y="255" text-anchor="middle">SCAN TO PAY</text><text x="180" y="271" text-anchor="middle">Dynamic URL</text>
+        <rect class="node" x="240" y="234" width="116" height="52" rx="4"/><text x="298" y="255" text-anchor="middle">NOTIFY</text><text x="298" y="271" text-anchor="middle">Parser only</text>
+      </svg>
+    </div>
+  </section>
+  <section class="band"><div class="section stats"><div class="stat"><strong>Pure</strong><span>No hidden network calls</span></div><div class="stat"><strong>Exact</strong><span>Decimal-string ZAR</span></div><div class="stat"><strong>Typed</strong><span>Purpose-bound credentials</span></div><div class="stat"><strong>Honest</strong><span>Explicit trust boundaries</span></div></div></section>
+  <section class="section">
+    <div class="section-head"><div class="kicker">WHY THIS EXISTS</div><h2>Make the integration legible.</h2><p>Payment integrations are not merely HTTP requests. They are contracts between merchant intent, provider protocols, asynchronous evidence and financial state. The SDK makes those boundaries visible instead of hiding them behind a deceptively generic client.</p></div>
+    <div class="grid3">
+      <article class="tile"><span class="number">01 / CONTRACT FIRST</span><h3>Model the provider that exists</h3><p>Pay Now is a hosted HTML form POST. Scan to Pay is a dynamic URL. Notifications arrive as form-urlencoded data. The SDK respects those distinct surfaces rather than pretending everything is REST.</p></article>
+      <article class="tile"><span class="number">02 / MONEY WITHOUT GUESSWORK</span><h3>Keep amounts exact</h3><p>ZAR amounts remain decimal strings. No floating-point arithmetic, implicit coercion or silent rounding is introduced at the SDK boundary.</p></article>
+      <article class="tile"><span class="number">03 / TRUST, NOT THEATRE</span><h3>Never confuse syntax with proof</h3><p>A parsed notification is not an authenticated payment. A browser redirect is not settlement evidence. The library refuses to manufacture certainty the provider contract has not established.</p></article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div class="kicker">CURRENT CAPABILITIES</div><h2>A deliberately bounded surface.</h2><p>The first release concentrates on the Netcash Pay Now family. Expansion is evidence-led, not feature-count driven.</p></div>
+    <div class="table-wrap"><table><thead><tr><th>Capability</th><th>What the SDK does</th><th>What it does not claim</th></tr></thead><tbody>
+      <tr><td>Pay Now eCommerce</td><td>Validates input and constructs a deterministic hosted checkout form descriptor.</td><td>It does not submit the form, select a payment rail or confirm payment.</td></tr>
+      <tr><td>Scan to Pay / QR</td><td>Builds the documented dynamic QR URL with encoded parameters.</td><td>It does not render a QR image or verify provider-side decoding.</td></tr>
+      <tr><td>Notifications</td><td>Parses form-urlencoded data while preserving duplicate and unknown fields.</td><td>It does not authenticate callbacks or mutate payment state.</td></tr>
+      <tr><td>Core primitives</td><td>Typed errors, Zod validation, exact ZAR strings and credential brands.</td><td>It does not replace merchant-side secret management or controls.</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="section">
+    <div class="panel"><div class="kicker">FOR DEVELOPERS</div><h2>Start with the contract, then the code.</h2><p>Explore installation assumptions, public signatures, protocol examples, security boundaries and the project roadmap.</p><div class="actions"><a class="button" href="/netcash-typescript-sdk/guide/">Read the guide</a><a class="button secondary" href="https://github.com/zharia/netcash-typescript-sdk/tree/development">Inspect the source ↗</a></div></div>
+  </section>
+</Base>
