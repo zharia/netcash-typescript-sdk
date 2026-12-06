@@ -1,29 +1,30 @@
 # Development Environment
 
-## Required versions
+## Exact tool versions
 
-| Tool | Pin | Source |
-|---|---:|---|
-| Node.js | 24.13.0 | `.nvmrc`, `package.json` engines |
-| pnpm | 10.12.1 | `package.json` packageManager |
-| TypeScript | 5.8.3 | `package.json` |
-| Zod | 3.25.67 | `package.json` |
-| ESLint | 9.28.0 | `package.json` |
-| typescript-eslint | 8.34.0 | `package.json` |
-| Prettier | 3.5.3 | `package.json` |
+| Tool | Pin |
+|---|---:|
+| Node.js | 24.13.0 |
+| pnpm | 10.12.1 |
+| TypeScript | 5.8.3 |
+| Zod | 3.25.67 |
+| ESLint | 9.28.0 |
+| typescript-eslint | 8.34.0 |
+| Prettier | 3.5.3 |
+| @types/node | 24.0.10 |
 
-These are exact project pins, not a claim that they are the newest available releases. Upgrade them deliberately and verify the full matrix.
+These are deliberate exact pins, not a claim that they are the latest releases. Upgrade deliberately and verify compatibility.
 
 ## Setup
 
-Use Node 24.13.0 and pnpm 10.12.1. Then run:
+Install the versions above, then:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm verify
 ```
 
-The lockfile and Nix lock must be generated and checked in using the pinned tools before G0 can be accepted. See `TECHNICAL_DEBT.md`.
+The pnpm lockfile and Nix flake lock must be generated and committed using the pinned tools before G0 can be accepted. See `TECHNICAL_DEBT.md`.
 
 ## Scripts
 
@@ -33,6 +34,6 @@ The lockfile and Nix lock must be generated and checked in using the pinned tool
 - `pnpm test`
 - `pnpm build`
 - `pnpm audit`
-- `pnpm verify`: mandatory local quality sequence
+- `pnpm verify`: aggregate mandatory checks
 
-No live Netcash credentials are needed for these checks.
+No live Netcash credentials are required.
