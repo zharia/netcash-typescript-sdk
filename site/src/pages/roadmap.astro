@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const milestones = [
+['M001','Bootstrap and governance','Accepted · G0'],['M002','Netcash API research','Accepted · G1'],['M003','Ontology and public API','Accepted · G2'],['M004','Core SDK infrastructure','Accepted'],['M005','Pay Now eCommerce','Accepted · G3'],['M006','Scan to Pay / QR','Accepted · G3'],['M007','Notifications and lifecycle','Accepted · G3'],['M008','Additional services assessment','Accepted · G3'],['M009','Security and production assurance','In progress · G4 blocked'],['M010','Production release','Proposed']
+];
+---
+<Base title="Roadmap">
+  <div class="page"><header class="page-head"><div class="kicker">DOCUMENTATION / 04</div><h1>Progress, with evidence.</h1><p>Milestones are accepted against documented gates. Implementation, contract discovery, tests and production readiness are deliberately treated as separate achievements.</p></header>
+  <div class="table-wrap"><table><thead><tr><th>Milestone</th><th>Objective</th><th>Status</th></tr></thead><tbody>{milestones.map(m=><tr><td><code>{m[0]}</code></td><td>{m[1]}</td><td>{m[2]}</td></tr>)}</tbody></table></div>
+  <article class="prose"><h2>What remains before production?</h2><p>M009 is focused on controlled provider compatibility evidence, authoritative Netcash clarification, callback trust and lifecycle design, and release assurance. The critical callback authenticity finding prevents callback-driven financial state transitions from being represented as safe.</p><h2>What comes after P0?</h2><p>The M008 assessment ranked Full Daily Statement reconciliation as the highest-value future candidate. It is not in the current implementation scope and requires an explicit approval and a separate protocol-specific design milestone.</p><p><a href="https://github.com/zharia/netcash-typescript-sdk/blob/development/milestones/roadmap.md">Read the canonical repository roadmap ↗</a></p></article></div>
+</Base>

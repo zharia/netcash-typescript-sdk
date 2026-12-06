@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Developer guide">
+  <div class="page"><header class="page-head"><div class="kicker">DOCUMENTATION / 01</div><h1>Developer guide</h1><p>Understand the public surface, the integration model and the practical responsibilities that remain with the merchant application.</p></header>
+  <article class="prose">
+    <h2>Project status</h2><div class="callout"><strong>Pre-release.</strong> M001–M008 are accepted. M009 production assurance is in progress and G4 is blocked. The package is private, version 0.0.0, and no payment operation is production-ready.</div>
+    <h2>Installation and package status</h2><p>The repository currently uses a private development package configuration. It is not yet published to npm, so a public <code>npm install</code> command would be misleading. For development, clone the <a href="https://github.com/zharia/netcash-typescript-sdk/tree/development">development branch</a> and use the pinned Node.js and pnpm versions documented in the repository.</p>
+    <pre><code>git clone --branch development https://github.com/zharia/netcash-typescript-sdk.git
+cd netcash-typescript-sdk
+corepack enable
+pnpm install
+pnpm verify</code></pre>
+    <h2>Core primitives</h2><p>The SDK exposes <code>parseZARAmount</code>, <code>decimalAmountSchema</code>, <code>zarAmountSchema</code>, typed SDK errors and purpose-specific credential parsers. Monetary values are represented as decimal text, not JavaScript numbers.</p>
+    <pre><code>import &#123;
+  parseZARAmount,
+  parsePayNowServiceKey,
+  parseSoftwareVendorKey,
+  parseMerchantToken,
+&#125; from 'netcash-typescript-sdk';
+
+const amount = parseZARAmount(&#123;
+  currency: 'ZAR',
+  value: '125.00',
+&#125;);
+
+const serviceKey = parsePayNowServiceKey(secretServiceKey);
+const vendorKey = parseSoftwareVendorKey(issuedVendorKey);
+const merchantToken = parseMerchantToken(merchantTokenValue);</code></pre>
+    <h2>Pay Now eCommerce</h2><p><code>createPayNowCheckoutForm(input)</code> returns a frozen descriptor for a Netcash-hosted HTML form POST. The consumer renders and submits that form from the payer's browser. The service key is present in the returned fields and must be treated as sensitive output.</p>
+    <pre><code>const checkout = createPayNowCheckoutForm(&#123;
+  serviceKey,
+  softwareVendorKey: vendorKey,
+  merchantReference: 'ORDER-2026-001',
+  description: 'Example order',
+  amount,
+&#125;);
+
+// checkout.action, checkout.method, checkout.fields
+// The SDK does not submit this form.</code></pre>
+    <h2>Scan to Pay</h2><p><code>createScanToPayUrl(input)</code> creates a URL for the fixed Netcash dynamic QR endpoint. A QR renderer in the consuming application may encode the returned URL as an image.</p>
+    <pre><code>const qrUrl = createScanToPayUrl(&#123;
+  merchantToken,
+  softwareVendorKey: vendorKey,
+  amount,
+  reference: 'ORDER-2026-001',
+&#125;);
+
+// Render qrUrl.toString() with your QR library.</code></pre>
+    <h2>Notification parsing</h2><p><code>parsePayNowNotification(input)</code> parses a string or <code>URLSearchParams</code> into ordered name/value pairs. Duplicate keys and unknown fields are preserved; values remain strings.</p>
+    <pre><code>const notification = parsePayNowNotification(
+  'Status=Accepted&amp;Reference=ORDER-1&amp;Reference=ORDER-1'
+);
+
+for (const [name, value] of notification.pairs) &#123;
+  // Preserve and inspect provider evidence deliberately.
+&#125;</code></pre>
+    <div class="callout">Parsing is not authentication. Do not fulfil an order, mark an invoice paid or advance financial state solely because a callback parses or a browser returns to your site.</div>
+    <h2>Integration responsibilities</h2><ul><li>Keep credentials in a secret manager or appropriately protected server-side configuration.</li><li>Generate unique merchant references and own correlation/persistence.</li><li>Use a merchant-side Test Mode configuration; a local SDK flag cannot toggle or verify it.</li><li>Design idempotent notification ingestion and reconcile against authoritative financial records.</li><li>Do not automatically retry financial mutations after ambiguous outcomes.</li></ul>
+    <h2>Source documentation</h2><p>The repository remains the authoritative source for implementation detail: <a href="https://github.com/zharia/netcash-typescript-sdk/tree/development/docs">architecture, API coverage, source register and security records</a>.</p>
+  </article></div>
+</Base>
