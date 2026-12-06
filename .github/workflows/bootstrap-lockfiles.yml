@@ -1,0 +1,105 @@
+name: Bootstrap lockfiles
+
+# One-time, controlled generation of the repository's real lockfiles.
+# The write-capable job does not execute project lifecycle scripts or tests.
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate missing lockfiles
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout development
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: development
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: 10.12.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Generate pnpm lockfile
+        if: hashFiles('pnpm-lock.yaml') == ''
+        run: pnpm install --lockfile-only --ignore-scripts
+
+      - name: Install Nix
+        if: hashFiles('flake.lock') == ''
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Generate Nix flake lock
+        if: hashFiles('flake.lock') == ''
+        run: nix flake lock
+
+      - name: Commit generated lockfiles to development
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add pnpm-lock.yaml flake.lock
+          if git diff --cached --quiet; then
+            echo "No lockfile changes were generated."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(toolchain): add reproducible dependency lockfiles"
+          git push origin HEAD:development
+
+  verify:
+    name: Verify generated toolchain
+    needs: generate
+    if: always() && needs.generate.result == 'success' && github.ref == 'refs/heads/development'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout latest development
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: development
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: 10.12.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Frozen install
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify
+        run: pnpm verify
+
+      - name: Dependency audit
+        run: pnpm audit --audit-level high
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Check Nix flake
+        run: nix flake check
+
+      - name: Verify Nix development shell
+        run: |
+          nix develop --command node --version
+          nix develop --command pnpm --version
