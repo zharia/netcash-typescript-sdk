@@ -14,6 +14,8 @@ Determine whether the implemented P0 surfaces are safe and sufficiently evidence
 - [P0 threat model](../../docs/security/threat-model.md)
 - [Consumer integration guidance](../../docs/security/consumer-integration.md)
 - [Sandbox evidence plan](../../docs/security/sandbox-evidence-plan.md)
+- [Netcash clarification dossier — prepared, not submitted](../../docs/security/netcash-clarification-dossier.md)
+- [Post-merge verification](POST-MERGE-VERIFICATION.md)
 - [G4 review — blocked](G4-REVIEW.md)
 - [G5 release-candidate checklist — draft](G5-RELEASE-CHECKLIST.md)
 - [Known API limitations](../../docs/api/known-limitations.md)
@@ -32,6 +34,8 @@ Determine whether the implemented P0 surfaces are safe and sufficiently evidence
 
 The SDK is **not production-ready**. The current code consists of pure builders and a syntax-only notification parser. No live Netcash transaction or callback has been tested. Critical callback authenticity and provider interoperability questions remain unresolved.
 
+The PR #8 merge into main is complete. Post-merge CI and Security workflows passed on merge commit `c523b9aa8768bf4a14969f099f40fcbfc72ab63c`. Development has been fast-forwarded to that commit. See the post-merge verification record for exact evidence and the Dependency Review push-event skip.
+
 The package is deliberately marked private and version 0.0.0. Do not enable publication until the G4/G5 gates are passed and owner release approval is recorded.
 
 ## Hard blockers
@@ -42,8 +46,6 @@ The package is deliberately marked private and version 0.0.0. Do not enable publ
 - NCQ-004/005/012/013/014: amount/character/QR wire constraints and provider URL decoding.
 - NCQ-011: payment method catalogue drift.
 - No controlled sandbox evidence for the hosted form, dynamic QR or callbacks.
-
-These are provider-contract and interoperability blockers. They do not authorise speculative SDK features or a guessed callback verifier.
 
 ## Explicit scope exclusions
 
@@ -65,3 +67,5 @@ Statement retrieval and reconciliation are outside this SDK's scope. M008 identi
 - [x] Package contents and public API reviewed; CI dry-run manifest inspected.
 - [ ] Publication remains disabled until owner authorises G5/G6.
 - [x] G4 review and G5 release-candidate checklist prepared; G4 remains blocked and G5 is draft only.
+- [x] Post-merge CI and Security checks passed on main; development synchronised.
+- [x] Netcash clarification dossier prepared; submission and provider response remain outstanding.
