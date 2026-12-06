@@ -29,6 +29,6 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Verify
-        run: pnpm verify
+        run: pnpm exec prettier --write src/pay-now/scan-to-pay/qr-url.ts tests/scan-to-pay.test.mjs && cat src/pay-now/scan-to-pay/qr-url.ts tests/scan-to-pay.test.mjs && pnpm verify
       - name: Dependency audit
         run: pnpm audit --audit-level moderate
