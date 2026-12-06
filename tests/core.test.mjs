@@ -7,7 +7,7 @@ import {
   parsePayNowServiceKey,
   parseSoftwareVendorKey,
   parseZARAmount,
-} from '../src/index.ts';
+} from '../dist/index.js';
 
 test('ZAR amount preserves exact caller text', () => {
   assert.deepEqual(parseZARAmount({ currency: 'ZAR', value: '00012.3400' }), {

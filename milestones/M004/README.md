@@ -28,7 +28,7 @@ No checkout form builder, QR URL builder, callback parser, transport, HTTP clien
 - src/core/amount.ts — exact-text ZAR amount schema and parser.
 - src/credentials/credentials.ts — purpose-bound credential brands and parsers.
 - src/index.ts — explicit public exports.
-- tests/core.test.mjs — deterministic runtime tests against source TypeScript.
+- tests/core.test.mjs — deterministic runtime tests against the built package.
 
 ## Verification
 
