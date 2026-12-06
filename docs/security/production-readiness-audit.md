@@ -21,7 +21,7 @@ Reviewed every TypeScript source module, public export, runtime test suite, secu
 - Gitleaks is enabled; Dependency Review runs on pull requests.
 - Package is private and version 0.0.0; publication remains deliberately disabled.
 - Package manifest has a single ESM entry point, declaration output, `dist`/README/licence allowlist and no runtime dependency beyond Zod.
-- CI now runs `npm pack --dry-run --json` after build to inspect the exact package file set without publishing.
+- CI inspects the built package using `npm pack --dry-run --json`; no publish operation is run.
 
 ## Findings
 
@@ -77,7 +77,7 @@ Reviewed every TypeScript source module, public export, runtime test suite, secu
 
 **Impact:** npm publication is intentionally prevented.
 
-**Disposition:** Preserve this guard until G4/G5 pass and owner explicitly authorises publication. CI now performs a non-publishing package dry run. Review the actual file list and exported entry point after that workflow completes. Do not enable publication as part of M009-S001.
+**Disposition:** Preserve this guard until G4/G5 pass and owner explicitly authorises publication. The package dry-run was inspected successfully; it contained 35 expected entries: package.json, README, Apache licence, compiled ESM JavaScript, declarations and source maps. No tests, source tree, development configuration, credentials or bundled dependencies were included. The package export map points to files present in the manifest. Do not enable publication as part of M009-S001.
 
 ### PRD-007 — Statement reconciliation is outside current scope
 
@@ -99,11 +99,11 @@ Reviewed every TypeScript source module, public export, runtime test suite, secu
 
 ## Current verification evidence
 
-- Previous CI run `47684614695` passed.
-- Previous Security run `47684614841` passed.
-- Nix run `47684614763` passed on all three retained platforms: `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+- CI run [47685723760](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47685723760) passed formatting, lint, strict typecheck, build, all 24 runtime tests, package dry-run and dependency audit.
+- Security run [47685723739](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47685723739) passed Gitleaks.
+- Nix run [47684614763](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47684614763) passed on all three retained platforms: `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+- A newer Nix run is in progress; its Linux jobs passed and aarch64-darwin was queued at last inspection.
 - `x86_64-darwin` was removed from the CI matrix due hosted runner resource availability; it remains a declared flake system. Historical M001/G0 evidence covers all four systems.
-- A non-publishing package tarball inspection has now been added to CI; its first run and file list remain to be reviewed.
 - These checks validate code/build/security hygiene, not Netcash interoperability.
 
 ## G4 disposition
@@ -112,6 +112,6 @@ Reviewed every TypeScript source module, public export, runtime test suite, secu
 
 ## M009-S001 progress
 
-Completed: source/API audit, trust-boundary review, threat model, consumer integration guidance, architecture diagram, sandbox evidence plan, explicit P0 scope boundary, and CI package dry-run configuration.
+Completed: source/API audit, trust-boundary review, threat model, consumer integration guidance, architecture diagram, sandbox evidence plan, explicit P0 scope boundary, package manifest/tarball review and CI package dry-run.
 
-Outstanding: inspect package dry-run output; obtain Netcash callback and wire-contract clarification; execute controlled sandbox cases; complete G4 evidence and G5 release checklist. No production-readiness claim is made.
+Outstanding: obtain Netcash callback and wire-contract clarification; execute controlled sandbox cases; complete G4 evidence and G5 release checklist. No production-readiness claim is made.
