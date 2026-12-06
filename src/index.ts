@@ -5,7 +5,11 @@ export {
   NetcashSdkError,
   NetcashValidationError,
 } from "./core/errors.js";
-export { decimalAmountSchema, parseZARAmount, zarAmountSchema } from "./core/amount.js";
+export {
+  decimalAmountSchema,
+  parseZARAmount,
+  zarAmountSchema,
+} from "./core/amount.js";
 export type { ZARAmount } from "./core/amount.js";
 export {
   parseMerchantToken,

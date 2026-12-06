@@ -11,18 +11,28 @@ import {
 
 test('ZAR amount preserves exact caller text', () => {
   assert.deepEqual(parseZARAmount({ currency: 'ZAR', value: '00012.3400' }), {
-    currency: 'ZAR', value: '00012.3400',
+    currency: 'ZAR',
+    value: '00012.3400',
   });
 });
+
 test('ZAR amount rejects unsafe or non-decimal representations', () => {
   for (const value of [12.34, '-1', '+1', '1e2', ' 1', '1 ', '1,25', '.5', '1.']) {
     assert.throws(() => parseZARAmount({ currency: 'ZAR', value }), NetcashValidationError);
   }
 });
+
 test('ZAR amount rejects unsupported currency and additional properties', () => {
-  assert.throws(() => parseZARAmount({ currency: 'USD', value: '1' }), NetcashValidationError);
-  assert.throws(() => parseZARAmount({ currency: 'ZAR', value: '1', extra: 'x' }), NetcashValidationError);
+  assert.throws(
+    () => parseZARAmount({ currency: 'USD', value: '1' }),
+    NetcashValidationError,
+  );
+  assert.throws(
+    () => parseZARAmount({ currency: 'ZAR', value: '1', extra: 'x' }),
+    NetcashValidationError,
+  );
 });
+
 test('credential roles are runtime validated', () => {
   const key = '123456789012345678901234567890123456';
   assert.equal(parsePayNowServiceKey(key), key);
@@ -32,6 +42,7 @@ test('credential roles are runtime validated', () => {
   assert.throws(() => parseSoftwareVendorKey('short'), NetcashValidationError);
   assert.throws(() => parseMerchantToken(''), NetcashValidationError);
 });
+
 test('validation errors do not expose rejected credential values', () => {
   const secret = 'sensitive-secret-value';
   assert.throws(() => parsePayNowServiceKey(secret), (error) => {
