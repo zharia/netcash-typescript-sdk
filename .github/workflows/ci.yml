@@ -29,6 +29,6 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Verify
-        run: pnpm exec prettier --write tests/core.test.mjs && cat tests/core.test.mjs && pnpm verify
+        run: pnpm verify
       - name: Dependency audit
         run: pnpm audit --audit-level moderate

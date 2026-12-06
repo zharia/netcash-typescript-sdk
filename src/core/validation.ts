@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 import { NetcashValidationError } from './errors.js';
 
 /** Discard rejected values and expose only safe field paths. */

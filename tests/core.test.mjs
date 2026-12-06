@@ -18,18 +18,12 @@ test('ZAR amount preserves exact caller text', () => {
 
 test('ZAR amount rejects unsafe or non-decimal representations', () => {
   for (const value of [12.34, '-1', '+1', '1e2', ' 1', '1 ', '1,25', '.5', '1.']) {
-    assert.throws(
-      () => parseZARAmount({ currency: 'ZAR', value }),
-      NetcashValidationError,
-    );
+    assert.throws(() => parseZARAmount({ currency: 'ZAR', value }), NetcashValidationError);
   }
 });
 
 test('ZAR amount rejects unsupported currency and additional properties', () => {
-  assert.throws(
-    () => parseZARAmount({ currency: 'USD', value: '1' }),
-    NetcashValidationError,
-  );
+  assert.throws(() => parseZARAmount({ currency: 'USD', value: '1' }), NetcashValidationError);
   assert.throws(
     () => parseZARAmount({ currency: 'ZAR', value: '1', extra: 'x' }),
     NetcashValidationError,
@@ -48,11 +42,14 @@ test('credential roles are runtime validated', () => {
 
 test('validation errors do not expose rejected credential values', () => {
   const secret = 'sensitive-secret-value';
-  assert.throws(() => parsePayNowServiceKey(secret), (error) => {
-    assert.ok(error instanceof NetcashSdkError);
-    assert.ok(error instanceof NetcashValidationError);
-    assert.equal(error.message.includes(secret), false);
-    assert.deepEqual(error.fieldPaths, ['serviceKey']);
-    return true;
-  });
+  assert.throws(
+    () => parsePayNowServiceKey(secret),
+    (error) => {
+      assert.ok(error instanceof NetcashSdkError);
+      assert.ok(error instanceof NetcashValidationError);
+      assert.equal(error.message.includes(secret), false);
+      assert.deepEqual(error.fieldPaths, ['serviceKey']);
+      return true;
+    },
+  );
 });
