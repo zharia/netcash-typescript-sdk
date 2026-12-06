@@ -1,5 +1,5 @@
-import { z } from "zod";
-import { parseInput } from "../core/validation.js";
+import { z } from 'zod';
+import { parseInput } from '../core/validation.js';
 
 declare const payNowServiceKeyBrand: unique symbol;
 declare const softwareVendorKeyBrand: unique symbol;
@@ -22,7 +22,7 @@ export function parsePayNowServiceKey(input: unknown): PayNowServiceKey {
   return parseInput(
     documented36CharacterKey,
     input,
-    "serviceKey",
+    'serviceKey',
   ) as PayNowServiceKey;
 }
 
@@ -30,7 +30,7 @@ export function parseSoftwareVendorKey(input: unknown): SoftwareVendorKey {
   return parseInput(
     documented36CharacterKey,
     input,
-    "softwareVendorKey",
+    'softwareVendorKey',
   ) as SoftwareVendorKey;
 }
 
@@ -39,6 +39,6 @@ export function parseMerchantToken(input: unknown): MerchantToken {
   return parseInput(
     nonEmptyMerchantToken,
     input,
-    "merchantToken",
+    'merchantToken',
   ) as MerchantToken;
 }

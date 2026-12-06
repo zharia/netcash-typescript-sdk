@@ -18,7 +18,10 @@ test('ZAR amount preserves exact caller text', () => {
 
 test('ZAR amount rejects unsafe or non-decimal representations', () => {
   for (const value of [12.34, '-1', '+1', '1e2', ' 1', '1 ', '1,25', '.5', '1.']) {
-    assert.throws(() => parseZARAmount({ currency: 'ZAR', value }), NetcashValidationError);
+    assert.throws(
+      () => parseZARAmount({ currency: 'ZAR', value }),
+      NetcashValidationError,
+    );
   }
 });
 

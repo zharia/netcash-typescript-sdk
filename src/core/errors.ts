@@ -13,19 +13,19 @@ export class NetcashValidationError extends NetcashSdkError {
   readonly fieldPaths: readonly string[];
 
   constructor(fieldPaths: readonly string[]) {
-    super("One or more input fields are invalid.", "NETCASH_VALIDATION");
+    super('One or more input fields are invalid.', 'NETCASH_VALIDATION');
     this.fieldPaths = Object.freeze([...fieldPaths]);
   }
 }
 
 export class NetcashParseError extends NetcashSdkError {
   constructor() {
-    super("The supplied Netcash payload could not be parsed.", "NETCASH_PARSE");
+    super('The supplied Netcash payload could not be parsed.', 'NETCASH_PARSE');
   }
 }
 
 export class NetcashContractError extends NetcashSdkError {
-  constructor(message = "A Netcash contract invariant was violated.") {
-    super(message, "NETCASH_CONTRACT");
+  constructor(message = 'A Netcash contract invariant was violated.') {
+    super(message, 'NETCASH_CONTRACT');
   }
 }
