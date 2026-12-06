@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. The initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR integrations.
 
-> **Project status: bootstrap and API discovery.** This repository is not yet a production payment integration. No payment operation should be used with live credentials until the relevant service contract, security controls, tests and release gates have been completed and explicitly accepted.
+> **Project status: bootstrap implementation in progress.** The repository now contains the initial TypeScript package configuration, quality scripts, CI/security workflows and development environment definitions. G0 is not yet accepted: generated dependency/Nix locks, clean-checkout verification, CI evidence and owner licence confirmation remain outstanding. No payment operation is production-ready.
 
 ## Project principles
 
@@ -22,7 +22,7 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 ## Development status
 
-The repository bootstrap and project constitution are being established. The authoritative plan is in [`milestones/roadmap.md`](milestones/roadmap.md). Begin with M001 (governance and foundation), then M002 (Netcash contract discovery). Do not implement undocumented behaviour.
+The repository foundation is being implemented under [M001](milestones/M001/README.md). M002 API contract work remains gated on G0 acceptance. Do not implement undocumented behaviour.
 
 ## Documentation
 
@@ -32,9 +32,11 @@ The repository bootstrap and project constitution are being established. The aut
 - [Security requirements](docs/security/README.md)
 - [Quality gates and guards](docs/quality/README.md)
 - [Development workflow](docs/development/README.md)
+- [Pinned environment](docs/development/environment.md)
 - [Roadmap](milestones/roadmap.md)
 - [AI agent instructions](AGENTS.md)
 - [Netcash source register](docs/api/source-register.md)
+- [Technical debt register](TECHNICAL_DEBT.md)
 
 ## Independence and trademarks
 
@@ -42,4 +44,4 @@ This is an independent community SDK. It is not an official Netcash product and 
 
 ## Licence
 
-Licence selection is pending project-owner confirmation. No licence grant is made by this bootstrap commit.
+Licence selection is pending project-owner confirmation. No licence grant is made by this bootstrap.
