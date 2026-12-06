@@ -1,6 +1,6 @@
 # Public API — M003 accepted design
 
-**Status:** Accepted by owner 2026-12-06; core primitives implemented under M004.  
+**Status:** Accepted by owner 2026-12-06; M004 core primitives accepted and M005 eCommerce builder implemented.  
 **Scope:** Pay Now hosted eCommerce, Scan to Pay dynamic QR, and notification parsing.  
 **Compatibility:** Package is pre-1.0; names remain subject to implementation evidence and contract constraints.
 
@@ -12,6 +12,30 @@
 - decimalAmountSchema and zarAmountSchema for protocol-boundary composition.
 
 Validation errors expose safe field paths without echoing rejected values. MerchantToken is only checked for non-emptiness because its accepted GUID textual grammar is not established.
+
+## Pay Now eCommerce — M005
+
+The public builder is:
+
+```ts
+createPayNowCheckoutForm(input: PayNowCheckoutInput): HostedCheckoutForm
+```
+
+Input fields are the branded Pay Now service key and Software Vendor Key, a caller-supplied unique merchant reference, description, exact ZAR amount, and optional Extra1–Extra3, payer email and payer mobile values.
+
+The result is a frozen, deterministic description of the Netcash form:
+
+- fixed action: https://paynow.netcash.co.za/site/paynow.aspx
+- method: POST
+- target: _top
+- encoding: application/x-www-form-urlencoded
+- ordered field map: M1, M2, p2, p3, p4, Budget and submit, followed by supplied optional fields.
+
+M005 emits uppercase M1/M2 because that casing appears in the official HTML sample. It does not emit lowercase aliases. Budget is fixed to Y. These are conservative implementation-profile choices, not proof that the unresolved provider discrepancies have been clarified.
+
+The builder does not create HTML, submit the form, navigate a browser or contact Netcash. The consuming application must render a real form and submit it from the payer's browser. The returned fields include the Pay Now service key; they are sensitive output and must not be logged, sent to analytics or embedded in an application JavaScript bundle.
+
+Supported optional fields map as follows: extra1 → m4, extra2 → m5, extra3 → m6, payerEmail → m9, payerMobile → m11. m10 is excluded because it mutates callback URLs; m14/m15 are excluded because tokenisation and subscriptions are outside P0. p2 uniqueness and single-use are caller responsibilities.
 
 ## 1. Design principles
 
@@ -32,8 +56,8 @@ Implementation proceeds in dependency order: core primitives (M004), Pay Now eCo
 
 | Question | Design treatment |
 |---|---|
-| M1/M2 case | Isolate in internal wire profile; do not emit both; NCQ-001 |
-| Budget | Initial profile uses Y; NCQ-002 remains open |
+| M1/M2 case | M005 emits uppercase as in the HTML sample; do not emit both; NCQ-001 remains open |
+| Budget | M005 uses Y; NCQ-002 remains open |
 | Optional field flags | Conservative documented subset; NCQ-003 remains open |
 | p4/QR amount grammar | String-only exact input; no inferred bounds; NCQ-004/012 |
 | Character repertoire | No undocumented transliteration; NCQ-005/013 |

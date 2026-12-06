@@ -73,3 +73,18 @@ See [pay-now-form-minimal.json](fixtures/pay-now-form-minimal.json). Placeholder
 - [TOC TEST](https://api.netcash.co.za/inbound-payments/pay-now/toctest/)
 
 Open: case sensitivity; p4 decimal grammar/range/rounding; accepted character set; Budget=N; conflicting optionality; provider validation errors; service-key validation lifecycle; controlled Instant EFT test.
+
+
+## M005 conservative implementation profile
+
+M003 G2 authorises implementation of the documented hosted form while retaining unresolved provider details as explicit constraints. M005 adopts this narrow profile:
+
+- Emit uppercase M1 and M2, matching the official HTML sample and synthetic fixture. Do not emit both cases. NCQ-001 remains open.
+- Emit Budget=Y; N is not exposed while NCQ-002 remains open.
+- Map extra1, extra2, extra3, payerEmail and payerMobile to m4, m5, m6, m9 and m11 respectively.
+- Exclude m10 (callback URL query mutation) and m14/m15 (tokenisation/subscription scope).
+- Preserve the amount string verbatim. Do not infer provider numeric range, precision or rounding.
+- Enforce documented maximum character counts at the SDK boundary, counting Unicode code points. This is a local input guard, not a claim about Netcash's byte encoding or accepted character repertoire; NCQ-005 remains open.
+- Unique, single-use p2 references remain a caller-owned invariant.
+
+This profile is an implementation choice within the accepted G2 design, not confirmation from Netcash that casing or encoding ambiguities have been resolved.

@@ -1,14 +1,13 @@
 # API Coverage Matrix
 
-Core SDK primitives are implemented and verified. Provider payment operations remain unimplemented; M002 contract discovery is complete at documentation-evidence level, while sandbox verification and critical security details remain outstanding.
+Core SDK primitives are implemented and verified. Provider payment operations remain in implementation or blocked by missing provider evidence; M002 contract discovery is complete at documentation-evidence level, while sandbox verification and critical security details remain outstanding.
 
 | Capability | Protocol | Discovery | Contract artifact | Implementation | Tests / evidence | Release |
 |---|---|---|---|---|---|---|
 | Core errors, validation, exact ZAR amount and credential brands | TypeScript package API | M003 design accepted | Public API design | Implemented | Runtime and compile-time tests; CI/security passed | Internal foundation only |
-|---|---|---|---|---|---|---|
-| Pay Now eCommerce form | HTML form POST | Complete from official docs | Draft complete | Not started | Synthetic fixture only; casing/Budget/amount tests pending | Blocked |
-| Card hosted checkout | Pay Now eCommerce | Complete from official docs | Draft complete | Not started | Test-mode examples documented; no sandbox run | Blocked |
-| Instant EFT hosted checkout | Pay Now eCommerce | Complete with method-code drift | Draft complete | Not started | Selected EFT methods testable; no sandbox run | Blocked |
+| Pay Now eCommerce form | HTML form POST | Complete from official docs | Draft plus M005 conservative profile | Implemented — pure form builder | Synthetic fixture and deterministic runtime/type tests; no sandbox run | Blocked pending sandbox and unresolved provider/security evidence |
+| Card hosted checkout | Pay Now eCommerce | Complete from official docs | Draft complete | Form builder supports hosted card option | No sandbox run; merchant option configuration-dependent | Blocked pending sandbox evidence |
+| Instant EFT hosted checkout | Pay Now eCommerce | Complete with method-code drift | Draft complete | Form builder supports enabled hosted methods; SDK does not select a rail | No sandbox run; method availability account-dependent | Blocked pending sandbox evidence |
 | Scan to Pay dynamic QR URL | HTTPS URL construction | Complete from official docs | Draft complete | Not started | Synthetic fixture only; encoding/limits/live-only wallets unresolved | Blocked |
 | Static/offline QR | MerchantToken-only QR URL | Identified | Deferred | Not started | No reconciliation test | Out of P0 |
 | Notify parsing | Form-urlencoded callback | Field inventory complete; schema drift remains | Draft complete | Not started | Synthetic fixtures only; auth/replay/ack unresolved | Blocked |

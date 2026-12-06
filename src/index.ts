@@ -1,4 +1,4 @@
-/** Public core primitives for the Netcash TypeScript SDK. */
+/** Public core primitives and Pay Now eCommerce API. */
 export {
   NetcashContractError,
   NetcashParseError,
@@ -17,3 +17,11 @@ export type {
   PayNowServiceKey,
   SoftwareVendorKey,
 } from './credentials/credentials.js';
+export {
+  createPayNowCheckoutForm,
+  PAY_NOW_ECOMMERCE_ACTION,
+} from './pay-now/ecommerce/checkout-form.js';
+export type {
+  HostedCheckoutForm,
+  PayNowCheckoutInput,
+} from './pay-now/ecommerce/checkout-form.js';
