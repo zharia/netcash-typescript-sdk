@@ -1,0 +1,24 @@
+{
+  "fixtureType": "synthetic-pay-now-ecommerce-form",
+  "source": "https://api.netcash.co.za/inbound-payments/pay-now/toctest/",
+  "observedAt": "2026-12-06",
+  "method": "POST",
+  "action": "https://paynow.netcash.co.za/site/paynow.aspx",
+  "target": "_top",
+  "contentType": "application/x-www-form-urlencoded",
+  "fields": {
+    "M1": "<PAY_NOW_SERVICE_KEY_PLACEHOLDER>",
+    "M2": "<ISSUED_SOFTWARE_VENDOR_KEY_PLACEHOLDER>",
+    "p2": "SDK-TEST-000001",
+    "p3": "Synthetic SDK test payment",
+    "p4": "5.00",
+    "Budget": "Y",
+    "submit": "PAY"
+  },
+  "notes": [
+    "All identifiers are synthetic placeholders.",
+    "M1/M2 casing follows source HTML example; field table uses lowercase m1/m2.",
+    "Budget=Y follows example; table also lists Y/N.",
+    "Never submit without secure test credentials."
+  ]
+}

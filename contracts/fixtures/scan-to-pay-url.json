@@ -1,0 +1,20 @@
+{
+  "fixtureType": "synthetic-scan-to-pay-url",
+  "source": "https://api.netcash.co.za/inbound-payments/pay-now/scan-to-pay/",
+  "observedAt": "2026-12-06",
+  "baseUrl": "https://paynow.netcash.co.za/Site/PayNowQR.aspx",
+  "parameters": {
+    "MerchantToken": "<MERCHANT_TOKEN_GUID_PLACEHOLDER>",
+    "M2": "<ISSUED_SOFTWARE_VENDOR_KEY_PLACEHOLDER>",
+    "Amount": "1000.00",
+    "P2": "SDK-QR-TEST-000001",
+    "Extra1": "POS-01",
+    "Extra2": "ORDER-000001",
+    "Extra3": "SYNTHETIC"
+  },
+  "notes": [
+    "All identifiers and values are synthetic.",
+    "Source does not specify amount precision or parameter encoding.",
+    "Dynamic invoice QR, not static offline MerchantToken-only fallback."
+  ]
+}
