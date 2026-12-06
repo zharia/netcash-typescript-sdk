@@ -34,14 +34,14 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
+      - name: Generate or refresh pnpm lockfile
+        run: pnpm install --lockfile-only --ignore-scripts
+
       - name: Install locked dependencies without lifecycle scripts
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Apply repository formatting
         run: pnpm format
-
-      - name: Generate or refresh pnpm lockfile
-        run: pnpm install --lockfile-only --ignore-scripts
 
       - name: Install Nix
         if: hashFiles('flake.lock') == ''
