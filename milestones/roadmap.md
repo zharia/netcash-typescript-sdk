@@ -15,4 +15,10 @@ Statuses: Proposed -> Ready -> In progress -> In review -> Accepted. Acceptance 
 | M009 | Security and production assurance | Hardening, compatibility, docs, release candidate | M005-M008 | **In progress — M009-S001; G4 blocked** |
 | M010 | Production release | Publish stable package with evidence | M009 | Proposed |
 
-M008 is an evaluation gate; reject extensions whose complexity or weak documentation outweigh value. P0 remains card, Instant EFT and QR. Expansion requires assessment and owner-approved ADR.
+## Scope baseline
+
+P0 is limited to Pay Now eCommerce hosted form construction for card/Instant EFT, dynamic Scan to Pay URL construction, and syntax-only Notify parsing.
+
+Statement reconciliation is **out of scope** for this SDK. M008 recorded it only as potential future work; it is not an active roadmap item, approved extension or implementation commitment. Any reconsideration requires a new explicit owner decision and separate scope/design gate. Other NIWS/SOAP/NIF services remain outside P0 as well.
+
+M008 is an evaluation gate; reject extensions whose complexity or weak documentation outweigh value. P0 remains unchanged. Expansion requires assessment and owner-approved ADR.
