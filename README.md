@@ -30,6 +30,9 @@ The repository is the sole source of truth for project work, decisions, blockers
 
 ## Documentation
 
+- [Project website and interactive API laboratory](https://zharia.github.io/netcash-typescript-sdk/)
+- [Website source and local development](site/README.md)
+
 - [Project charter](docs/project-charter.md)
 - [Architecture principles](docs/architecture/overview.md)
 - [Public API design](docs/architecture/public-api.md)
