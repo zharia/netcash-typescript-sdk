@@ -9,7 +9,7 @@
 | TypeScript | 5.8.3 |
 | Zod | 4.6.6 |
 | ESLint | 9.28.0 |
-| typescript-eslint | 8.34.0 |
+| typescript-eslint | 8.74.0 |
 | Prettier | 3.5.3 |
 | @types/node | 24.0.10 |
 
@@ -22,7 +22,7 @@ With the pinned Node.js and pnpm versions installed:
 ```sh
 pnpm install --frozen-lockfile
 pnpm verify
-pnpm audit --audit-level high
+pnpm audit --audit-level moderate
 ```
 
 The committed `pnpm-lock.yaml` supports frozen installation. The committed `flake.lock` pins the Nixpkgs input. The Nix development shell provides Node.js 24 and uses Corepack to select pnpm 10.12.1 from the project manifest:
