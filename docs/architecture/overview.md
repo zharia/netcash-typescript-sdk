@@ -2,12 +2,14 @@
 
 The architecture models Netcash's actual integration surfaces. This is a small, provider-specific ESM TypeScript library, not a generic payment-provider framework.
 
+See the [system-context diagram](system-context.md) for the end-to-end component view and trust boundaries.
+
 ## Integration surfaces
 
 1. **Pay Now eCommerce:** construct an HTML form POST to Netcash's hosted page. Not JSON REST; the SDK does not submit it.
 2. **Scan to Pay:** construct the documented dynamic QR URL. QR image rendering is outside this package.
 3. **Notifications:** parse form-urlencoded provider messages while keeping authenticity verification and merchant state transitions separate.
-4. **NIWS/SOAP:** separate candidate service family; outside P0. If later approved, transport must be protocol-specific and injectable.
+4. **NIWS/SOAP:** separate candidate service family; outside P0. No SOAP/WCF or NIF client is included.
 
 ## Source-level modules
 
@@ -46,6 +48,8 @@ Keep payment intention/order, payment instruction, payment attempt, provider tra
 - No callback-authenticity claims without an official mechanism and verification evidence.
 - No blind retries after uncertain initiation.
 - No browser return treated as payment confirmation.
-- No tokenisation, subscriptions, refunds or RequestTrace lookup in P0.
+- No tokenisation, subscriptions, refunds, payment requests, statement retrieval/reconciliation or RequestTrace lookup in P0.
 
-See the [public API proposal](public-api.md), [domain ontology](../ontology/netcash-domain-model.md) and [M002 contracts](../../contracts/README.md).
+**Scope note:** Statement reconciliation is explicitly outside the current SDK scope. M008 recorded it solely as potential future work; it is not an active milestone or implementation commitment.
+
+See the [public API proposal](public-api.md), [domain ontology](../ontology/netcash-domain-model.md), [system context](system-context.md) and [M002 contracts](../../contracts/README.md).
