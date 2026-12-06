@@ -21,7 +21,4 @@ export {
   createPayNowCheckoutForm,
   PAY_NOW_ECOMMERCE_ACTION,
 } from './pay-now/ecommerce/checkout-form.js';
-export type {
-  HostedCheckoutForm,
-  PayNowCheckoutInput,
-} from './pay-now/ecommerce/checkout-form.js';
+export type { HostedCheckoutForm, PayNowCheckoutInput } from './pay-now/ecommerce/checkout-form.js';

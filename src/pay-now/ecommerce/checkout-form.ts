@@ -1,19 +1,22 @@
 import { z } from 'zod';
 import { zarAmountSchema, type ZARAmount } from '../../core/amount.js';
 import { parseInput } from '../../core/validation.js';
-import type {
-  PayNowServiceKey,
-  SoftwareVendorKey,
-} from '../../credentials/credentials.js';
+import type { PayNowServiceKey, SoftwareVendorKey } from '../../credentials/credentials.js';
 
-export const PAY_NOW_ECOMMERCE_ACTION =
-  'https://paynow.netcash.co.za/site/paynow.aspx' as const;
+export const PAY_NOW_ECOMMERCE_ACTION = 'https://paynow.netcash.co.za/site/paynow.aspx' as const;
 
 const requiredText = (maximum: number) =>
-  z.string().min(1).refine((value) => Array.from(value).length <= maximum);
+  z
+    .string()
+    .min(1)
+    .refine((value) => Array.from(value).length <= maximum);
 
 const optionalText = (maximum: number) =>
-  z.string().min(1).refine((value) => Array.from(value).length <= maximum).optional();
+  z
+    .string()
+    .min(1)
+    .refine((value) => Array.from(value).length <= maximum)
+    .optional();
 
 const checkoutInputSchema = z
   .object({
@@ -26,7 +29,10 @@ const checkoutInputSchema = z
     extra2: optionalText(50),
     extra3: optionalText(50),
     payerEmail: optionalText(100),
-    payerMobile: z.string().regex(/^\d{10}$/).optional(),
+    payerMobile: z
+      .string()
+      .regex(/^\d{10}$/)
+      .optional(),
   })
   .strict();
 
