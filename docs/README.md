@@ -21,6 +21,8 @@
 - [Consumer integration guidance](security/consumer-integration.md)
 - [Sandbox evidence plan](security/sandbox-evidence-plan.md)
 - [Production readiness audit](security/production-readiness-audit.md)
+- [M009 G4 review](../milestones/M009/G4-REVIEW.md)
+- [M009 G5 release checklist](../milestones/M009/G5-RELEASE-CHECKLIST.md)
 - [Quality gates and guards](quality/README.md)
 - [Development workflow](development/README.md)
 - [Pinned environment](development/environment.md)
