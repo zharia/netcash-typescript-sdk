@@ -108,3 +108,39 @@ jobs:
         run: |
           nix develop --command node --version
           nix develop --command corepack pnpm --version
+
+  nix-platform-matrix:
+    name: Nix shell (${{ matrix.system }})
+    needs: generate
+    if: needs.generate.result == 'success' && github.ref == 'refs/heads/development'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-latest
+          - system: aarch64-linux
+            runner: ubuntu-24.04-arm
+          - system: x86_64-darwin
+            runner: macos-15-intel
+          - system: aarch64-darwin
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout latest development
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: development
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Check flake
+        run: nix flake check
+
+      - name: Verify development shell
+        run: |
+          nix develop --command node --version
+          nix develop --command corepack pnpm --version
