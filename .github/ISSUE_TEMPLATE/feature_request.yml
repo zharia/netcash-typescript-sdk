@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a documented Netcash capability or SDK improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official Netcash source
+      description: Link the official documentation, WSDL or schema where applicable.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and acceptance criteria
+    validations:
+      required: true
