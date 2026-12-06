@@ -1,6 +1,6 @@
 # Scan to Pay — QR Initiation Contract
 
-**Status:** Research-complete draft; not approved for implementation. **Evidence snapshot:** 2026-12-06.  
+**Status:** Research-complete wire-contract draft; M003 G2 authorises a conservative M006 implementation profile. Provider ambiguities remain open and are not silently resolved. **Evidence snapshot:** 2026-12-06.  
 **Endpoint:** `https://paynow.netcash.co.za/Site/PayNowQR.aspx`  
 **Protocol:** HTTPS URL with query parameters; merchant generates the QR image.
 
@@ -44,3 +44,15 @@ See [synthetic QR fixture](fixtures/scan-to-pay-url.json).
 Source: [Pay Now — Scan to Pay](https://api.netcash.co.za/inbound-payments/pay-now/scan-to-pay/).
 
 Open: M2 mandatory status; amount precision/range; P2 length/charset; optional-field constraints; encoding/decoding; callback configuration (Token setup vs Pay Now Notify URL); callback schema/auth/replay/retry; live-only wallet tests.
+
+
+## M006 conservative implementation profile
+
+- Construct the documented dynamic URL at the fixed Pay Now Scan to Pay endpoint.
+- Include MerchantToken, M2, Amount and P2 using the documented parameter casing. M2 uses the issued ISV SVK; do not embed the published non-ISV default.
+- Use URLSearchParams for query encoding. This is a safe SDK encoding strategy, not evidence that Netcash accepts every reserved or Unicode value; NCQ-014 remains open.
+- Preserve amount text and do not infer precision, range or rounding.
+- Require non-empty P2 but do not invent a maximum length or character set. Uniqueness remains caller-owned.
+- Require non-empty MerchantToken; the provider's accepted GUID textual grammar remains unresolved.
+- Include Extra1–Extra3 only when supplied. Their length/character constraints remain unspecified.
+- Static/offline QR and QR image rendering remain outside the SDK.

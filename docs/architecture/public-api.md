@@ -52,6 +52,10 @@ Supported optional fields map as follows: extra1 → m4, extra2 → m5, extra3 �
 
 Implementation proceeds in dependency order: core primitives (M004), Pay Now eCommerce (M005), Scan to Pay (M006), then notification parsing and lifecycle guidance (M007).
 
+## Scan to Pay dynamic QR — M006
+
+The public builder is `createScanToPayUrl(input: ScanToPayInput): URL`. It returns a URL for the fixed Netcash dynamic QR endpoint and appends MerchantToken, M2, Amount and P2, followed by optional Extra1–Extra3 using URLSearchParams. It does not render an image, submit a payment or confirm payment. The issued ISV SVK is used for M2; the published non-ISV default is never embedded. Amount text is preserved, while QR amount bounds/precision and P2 length/charset remain unresolved.
+
 ## 3. Contract decisions that remain gated
 
 | Question | Design treatment |

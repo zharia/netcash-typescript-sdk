@@ -8,8 +8,8 @@ Statuses: Proposed -> Ready -> In progress -> In review -> Accepted. Acceptance 
 | M002 | Netcash API research | Authoritative Pay Now card/EFT/QR contracts and lifecycle | M001 | **Accepted — G1 signed off 2026-12-06** |
 | M003 | Ontology and public API | Approve provider-specific model and ergonomic API | M002 G1 | **Accepted — G2 signed off 2026-12-06** |
 | M004 | Core SDK infrastructure | Config, errors, validation, protocol helpers, build/test | M003 G2 | **Accepted — core infrastructure and verification complete 2026-12-06** |
-| M005 | Pay Now eCommerce | Card and Instant EFT hosted form | M002-M004 | **In progress — M005-S001** |
-| M006 | Scan to Pay / QR | QR URL builder and documented notify support | M002-M004 | Proposed |
+| M005 | Pay Now eCommerce | Card and Instant EFT hosted form | M002-M004 | **Accepted — G3 passed 2026-12-06** |
+| M006 | Scan to Pay / QR | QR URL builder and documented notify support | M002-M005 | **In progress — M006-S001** |
 | M007 | Notifications and lifecycle | Safe callback parsing and guidance | M002-M006 | Proposed |
 | M008 | Additional services assessment | Evaluate requests, refunds, Vault, subscriptions, reconciliation | M002-M007 | Proposed |
 | M009 | Security and production assurance | Hardening, compatibility, docs, release candidate | M005-M008 | Proposed |

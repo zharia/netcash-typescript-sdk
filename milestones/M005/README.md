@@ -1,6 +1,6 @@
 # M005 — Pay Now eCommerce
 
-**Status:** Implementation complete; verification and G3 review in progress  
+**Status:** **Accepted — G3 implementation gate passed 2026-12-06**  
 **Prerequisites:** M002 G1 and M003 G2 accepted; M004 core infrastructure accepted  
 **Branch:** development
 
@@ -8,7 +8,7 @@
 
 Implement a pure, deterministic builder for the documented Netcash Pay Now hosted eCommerce HTML form POST. The SDK prepares form data; the integrating application renders and submits the form from the payer's browser.
 
-## Included
+## Delivered
 
 - Typed checkout input using the M004 purpose-bound credentials and exact ZAR amount.
 - Runtime validation of required and selected optional fields.
@@ -16,7 +16,7 @@ Implement a pure, deterministic builder for the documented Netcash Pay Now hoste
 - Deterministic field mapping and explicit omission of unsupported fields.
 - Runtime tests for exact field output, validation, optional mapping and credential-safe errors.
 - Compile-time checks for distinct credential roles and exact monetary typing.
-- Documentation and API coverage updates.
+- Public API documentation, wire-contract profile and coverage updates.
 
 ## Conservative implementation profile
 
@@ -33,21 +33,13 @@ Implement a pure, deterministic builder for the documented Netcash Pay Now hoste
 - Do not log or persist the returned form fields indiscriminately.
 - No payment submission, browser navigation, callback authentication, persistence, retry or fulfilment is implemented.
 - A returned form description is not evidence that a payment was initiated or paid.
+- Netcash Test Mode remains a merchant-side NetConnector setting; the SDK does not expose a local switch or claim to verify it.
 
-## Implemented files
+## Implementation and verification
 
-- src/pay-now/ecommerce/checkout-form.ts
-- src/index.ts
-- tests/pay-now-ecommerce.test.mjs
-- docs/architecture/public-api.md
-- contracts/pay-now-ecommerce.md
-- docs/api/coverage-matrix.md
-
-## Exit criteria
-
-- [x] Pure builder implemented with fixed endpoint and deterministic fields.
-- [x] Runtime validation and type-safe public API implemented.
-- [x] Runtime and compile-time tests authored.
-- [x] API docs, contract profile and coverage matrix updated.
-- [ ] CI, security and required checks pass on the final commit.
-- [ ] G3 feature review evidence prepared.
+- [G3 feature review](G3-REVIEW.md)
+- [Public API](../../docs/architecture/public-api.md)
+- [Wire contract and conservative profile](../../contracts/pay-now-ecommerce.md)
+- [Coverage matrix](../../docs/api/coverage-matrix.md)
+- [CI](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47682338226) and [Security](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47682338257) passed.
+- No sandbox or live transaction was executed; production release remains blocked by later security/release gates and unresolved provider evidence.
