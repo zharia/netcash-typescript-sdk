@@ -1,8 +1,8 @@
 # Netcash TypeScript SDK
 
-A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. The initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR integrations.
+A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. Initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR.
 
-> **Project status: M001 accepted; M002 G1 accepted; M003 design package prepared for G2.** No payment operation is production-ready.
+> **Project status: M001 and M002 accepted; M003 G2 accepted; M004 core infrastructure in progress.** No payment operation is production-ready.
 
 ## Project principles
 
@@ -18,21 +18,21 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 **P0:** Pay Now eCommerce for card, Instant EFT and Scan to Pay / QR, including redirect/session construction and documented return/postback handling.
 
-**Candidate extensions:** payment requests, refunds, tokenisation, recurring payments and reconciliation only after contract discovery and scope approval. NIWS SOAP services and other Netcash product families are separately assessed.
+**Candidate extensions:** payment requests, refunds, tokenisation, recurring payments and reconciliation only after contract discovery, complexity/security assessment and scope approval. NIWS SOAP services and other Netcash product families are separately assessed.
 
 ## Development status
 
-M001 bootstrap and governance was formally accepted. M002 official-document research and draft contract capture was accepted by the owner on 2026-12-06 (G1). M003 has produced an updated ontology, source-level architecture and proposed public API; its G2 design review is prepared. Research identified provider-document inconsistencies and unresolved callback security/QR constraints. No payment endpoints or SDK operations have been implemented. See the [M002 research report](milestones/M002/README.md), [M002 G1 decision](milestones/M002/G1-REVIEW.md) and [M003 design report](milestones/M003/README.md).
+M001 bootstrap and governance is accepted (G0). M002 official-document research and contract capture is accepted (G1). M003 ontology, architecture and public API design is accepted (G2); M004 is implementing shared core primitives. Provider-document inconsistencies and unresolved callback security/QR constraints remain explicit. No payment operation is production-ready. See the [roadmap](milestones/roadmap.md), [M002 research](milestones/M002/README.md), [M003 design](milestones/M003/README.md) and [M004 implementation](milestones/M004/README.md).
 
 ## Project tracking
 
-The repository is the sole source of truth for project work, decisions, blockers, milestone gates and acceptance. GitHub Issues are not used. See the [roadmap](milestones/roadmap.md), milestone records, sprint records and [technical debt register](TECHNICAL_DEBT.md).
+The repository is the sole source of truth for project work, decisions, blockers, milestone gates and acceptance. GitHub Issues are not used. See the roadmap, milestone records, sprint records and technical debt register.
 
 ## Documentation
 
 - [Project charter](docs/project-charter.md)
 - [Architecture principles](docs/architecture/overview.md)
-- [Proposed public API](docs/architecture/public-api.md)
+- [Public API design](docs/architecture/public-api.md)
 - [Domain ontology](docs/ontology/README.md)
 - [Security requirements](docs/security/README.md)
 - [Quality gates and guards](docs/quality/README.md)
@@ -52,4 +52,4 @@ This is an independent community SDK. It is not an official Netcash product and 
 
 ## Licence
 
-This project is licensed under the [Apache License, Version 2.0](LICENSE).
+This project is licensed under the Apache License, Version 2.0.

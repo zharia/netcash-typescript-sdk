@@ -1,7 +1,19 @@
-/**
- * Netcash TypeScript SDK.
- *
- * This package is under development. Public operations will be introduced only
- * after their Netcash wire contracts have been captured and reviewed.
- */
-export const SDK_STATUS = 'bootstrap' as const;
+/** Public core primitives for the Netcash TypeScript SDK. */
+export {
+  NetcashContractError,
+  NetcashParseError,
+  NetcashSdkError,
+  NetcashValidationError,
+} from "./core/errors.js";
+export { decimalAmountSchema, parseZARAmount, zarAmountSchema } from "./core/amount.js";
+export type { ZARAmount } from "./core/amount.js";
+export {
+  parseMerchantToken,
+  parsePayNowServiceKey,
+  parseSoftwareVendorKey,
+} from "./credentials/credentials.js";
+export type {
+  MerchantToken,
+  PayNowServiceKey,
+  SoftwareVendorKey,
+} from "./credentials/credentials.js";
