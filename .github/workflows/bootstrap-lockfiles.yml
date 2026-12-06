@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: toolchain-bootstrap-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   generate:
     name: Generate missing lockfiles
@@ -63,6 +67,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(toolchain): lock dependencies and apply formatting"
+          git fetch origin development
+          git rebase origin/development
           git push origin HEAD:development
 
   verify:
