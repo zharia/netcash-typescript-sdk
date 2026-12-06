@@ -75,3 +75,15 @@ Until Netcash supplies authoritative guidance or controlled tests prove a mechan
 TOC TEST documents a RequestTrace GET lookup returning JSON transaction details. Authentication, full schema, errors and guarantees remain incomplete. Candidate only; it does not replace callback authentication absent explicit Netcash confirmation.
 
 Sources: [Pay Now eCommerce](https://api.netcash.co.za/inbound-payments/pay-now/pay-now-ecommerce/), [TOC TEST](https://api.netcash.co.za/inbound-payments/pay-now/toctest/), [Notify Response](https://api.netcash.co.za/inbound-payments/pay-now/notify-response/), [Scan to Pay](https://api.netcash.co.za/inbound-payments/pay-now/scan-to-pay/).
+
+
+## M007 parser implementation profile
+
+M007 implements syntax parsing only:
+
+- Accept a raw form-urlencoded body string or an already-parsed URLSearchParams instance.
+- Preserve input order, duplicate field names and unknown fields as an ordered pair array.
+- Decode raw string components using application/x-www-form-urlencoded semantics: plus becomes space; percent-encoded bytes are decoded strictly; malformed percent escapes or invalid UTF-8 cause a generic parse error.
+- Preserve provider values as strings. Do not coerce TransactionAccepted, Amount, Method, Reason or any other field.
+- Do not authenticate, correlate, deduplicate, acknowledge, retry, persist or transition payment state.
+- A successfully parsed message remains untrusted input. NCQ-006–008 and NCQ-015–017 remain open.

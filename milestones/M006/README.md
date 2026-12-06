@@ -1,6 +1,6 @@
 # M006 — Scan to Pay Dynamic QR
 
-**Status:** Implementation complete; verification and G3 review in progress  
+**Status:** **Accepted — G3 implementation gate passed 2026-12-06**  
 **Prerequisites:** M002 G1, M003 G2, M004 core infrastructure and M005 G3 accepted  
 **Branch:** development
 
@@ -33,20 +33,12 @@ Implement a pure builder for the documented Netcash dynamic Scan to Pay URL. The
 - Constructing a QR URL does not mean that the payer has paid.
 - Callback omissions, authenticity, replay, retry and configuration ambiguities remain in M002 limitations.
 
-## Implemented files
+## Implementation and verification
 
-- src/pay-now/scan-to-pay/qr-url.ts
-- src/index.ts
-- tests/scan-to-pay.test.mjs
-- docs/architecture/public-api.md
-- contracts/scan-to-pay.md
-- docs/api/coverage-matrix.md
-
-## Exit criteria
-
-- [x] Pure URL builder with fixed Netcash endpoint.
-- [x] Runtime validation and type-safe public API implemented.
-- [x] Runtime and compile-time tests authored.
-- [x] API docs, contract profile and coverage matrix updated.
-- [ ] CI, security and required checks pass on the final commit.
-- [ ] G3 feature review evidence prepared.
+- [G3 feature review](G3-REVIEW.md)
+- [Public API](../../docs/architecture/public-api.md)
+- [Wire contract and conservative profile](../../contracts/scan-to-pay.md)
+- [Coverage matrix](../../docs/api/coverage-matrix.md)
+- [CI](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47683030515) and [Security](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47683030427) passed.
+- [Nix matrix](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47683030463): both Linux jobs passed; prior M001 evidence covers all four platforms.
+- No sandbox or live transaction was executed; production release remains blocked by later security/release gates and unresolved provider evidence.

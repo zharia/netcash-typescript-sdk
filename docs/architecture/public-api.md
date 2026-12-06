@@ -70,7 +70,11 @@ const qrUrl = createScanToPayUrl({
 // Render qrUrl.toString() as a QR code in the consuming application.
 ```
 
-## 3. Contract decisions that remain gated
+## Notification parsing — M007
+
+The parser signature is `parsePayNowNotification(input: string | URLSearchParams): ParsedPayNowNotification`. It returns an ordered, JSON-serialisable array of name/value pairs so duplicate keys and unknown provider fields survive. Raw strings are decoded strictly using form-urlencoded rules; malformed percent escapes and invalid UTF-8 raise NetcashParseError. Values remain strings. Parsing makes no authenticity, correlation, acknowledgement or payment-state claim.
+
+## 4. Contract decisions that remain gated
 
 | Question | Design treatment |
 |---|---|
@@ -83,6 +87,6 @@ const qrUrl = createScanToPayUrl({
 | Method codes | Preserve raw string; no closed enum; NCQ-011 |
 | QR parameter encoding | Standards-compliant URL API; verify provider decoding; NCQ-014 |
 
-## 4. Explicit non-goals
+## 5. Explicit non-goals
 
 No generic provider abstraction, network client, hosted-page scraping, QR rendering, webhook server, callback authentication, merchant persistence, fulfilment, settlement model, tokenisation, refunds, subscriptions, payment requests, automatic retry or RequestTrace lookup.
