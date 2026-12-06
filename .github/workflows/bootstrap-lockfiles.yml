@@ -96,7 +96,7 @@ jobs:
         run: pnpm verify
 
       - name: Dependency audit
-        run: pnpm audit --audit-level high
+        run: pnpm audit --audit-level moderate
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
