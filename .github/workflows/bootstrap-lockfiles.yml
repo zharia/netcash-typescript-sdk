@@ -102,4 +102,4 @@ jobs:
       - name: Verify Nix development shell
         run: |
           nix develop --command node --version
-          nix develop --command pnpm --version
+          nix develop --command corepack pnpm --version
