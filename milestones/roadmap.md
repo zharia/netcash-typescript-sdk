@@ -12,7 +12,7 @@ Statuses: Proposed -> Ready -> In progress -> In review -> Accepted. Acceptance 
 | M006 | Scan to Pay / QR | QR URL builder and documented notify support | M002-M005 | **Accepted — G3 passed 2026-12-06** |
 | M007 | Notifications and lifecycle | Safe callback parsing and guidance | M002-M006 | **Accepted — G3 passed 2026-12-06** |
 | M008 | Additional services assessment | Evaluate requests, refunds, Vault, subscriptions, reconciliation | M002-M007 | **Accepted — assessment G3 passed 2026-12-06** |
-| M009 | Security and production assurance | Hardening, compatibility, docs, release candidate | M005-M008 | Proposed |
+| M009 | Security and production assurance | Hardening, compatibility, docs, release candidate | M005-M008 | **In progress — M009-S001; G4 blocked** |
 | M010 | Production release | Publish stable package with evidence | M009 | Proposed |
 
 M008 is an evaluation gate; reject extensions whose complexity or weak documentation outweigh value. P0 remains card, Instant EFT and QR. Expansion requires assessment and owner-approved ADR.

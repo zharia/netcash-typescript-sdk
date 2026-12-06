@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. Initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR.
 
-> **Project status: M001–M008 accepted; M009 security and production assurance proposed.** No payment operation is production-ready.
+> **Project status: M001–M008 accepted; M009 security and production assurance in progress.** No payment operation is production-ready.
 
 ## Project principles
 
@@ -22,7 +22,7 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 ## Development status
 
-M001 bootstrap and governance is accepted (G0). M002 official-document research and contract capture is accepted (G1). M003 ontology, architecture and public API design is accepted (G2). M004 core errors, validation, exact money and purpose-bound credentials are implemented and accepted after CI/security verification and review of the four-platform Nix evidence. M005 Pay Now eCommerce form construction is implemented and G3 accepted. M006 dynamic Scan to Pay URL construction is implemented and G3 accepted. M007 duplicate-preserving notification parsing is implemented and G3 accepted. M008 assessed additional Netcash services and recommended Statement reconciliation as the highest-value future candidate. No scope expansion is authorised. Provider-document inconsistencies and unresolved callback security/QR constraints remain explicit. No payment operation is production-ready. See the [roadmap](milestones/roadmap.md), [M002 research](milestones/M002/README.md), [M003 design](milestones/M003/README.md) and [M004 implementation](milestones/M004/README.md).
+M001 bootstrap and governance is accepted (G0). M002 official-document research and contract capture is accepted (G1). M003 ontology, architecture and public API design is accepted (G2). M004 core errors, validation, exact money and purpose-bound credentials are implemented and accepted after CI/security verification and review of the four-platform Nix evidence. M005 Pay Now eCommerce form construction is implemented and G3 accepted. M006 dynamic Scan to Pay URL construction is implemented and G3 accepted. M007 duplicate-preserving notification parsing is implemented and G3 accepted. M008 assessed additional Netcash services and recommended Statement reconciliation as the highest-value future candidate. No scope expansion is authorised. M009 production assurance is underway; G4 remains blocked by unresolved callback authenticity and absent Netcash sandbox evidence. Provider-document inconsistencies and unresolved callback security/QR constraints remain explicit. No payment operation is production-ready. See the [roadmap](milestones/roadmap.md), [M002 research](milestones/M002/README.md), [M003 design](milestones/M003/README.md) and [M004 implementation](milestones/M004/README.md).
 
 ## Project tracking
 

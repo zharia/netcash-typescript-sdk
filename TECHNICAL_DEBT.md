@@ -21,3 +21,13 @@
 | TD-011 | Subscription Test Mode guidance conflicts between current eCommerce page and April 2026 newsletter | Subscription sandbox strategy cannot be asserted | Netcash clarification and sandbox evidence | Open |
 | TD-012 | Tokenisation GUI/Vault request and response contract not sufficiently captured | PCI/security boundary cannot be designed safely | Full official specification and PCI scope assessment | Deferred |
 | TD-013 | RequestTrace lookup authentication, schema and reliability remain incomplete | Cannot use as authenticated payment evidence | Dedicated contract discovery | Open |
+
+
+## Production assurance findings
+
+| ID | Item | Impact | Resolution gate | Status |
+|---|---|---|---|---|
+| TD-014 | No controlled Netcash sandbox evidence for hosted form, QR URL or callbacks | Local unit tests do not establish provider interoperability | G4/G5 | Open |
+| TD-015 | Package is private at version 0.0.0 and has no publication workflow | Release cannot be published accidentally; deliberate release preparation remains | G5/G6 | Intentional release guard |
+| TD-016 | No callback authenticity mechanism established | Forged callback could be mistaken for payment evidence | G4 | Critical blocker |
+| TD-017 | No SDK statement retrieval/parser | No authoritative local reconciliation ledger | Separate owner-approved module | Candidate |
