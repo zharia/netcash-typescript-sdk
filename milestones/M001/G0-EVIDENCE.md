@@ -3,7 +3,7 @@
 **Evidence date:** 2026-12-06  
 **Target branch:** `development`  
 **Licence:** Apache License 2.0 (`Apache-2.0`), selected by the project owner and applied in `LICENSE` and `package.json`.  
-**Acceptance status:** **Engineering evidence complete; formal G0 acceptance remains pending owner review.**
+**Acceptance status:** **ACCEPTED — the project owner reviewed the evidence and explicitly accepted M001/G0 on 2026-12-06.**
 
 ## Reproducible toolchain
 
@@ -44,12 +44,16 @@ All checks completed successfully. The Nix matrix performed `nix flake check` an
 - The audit also identified two moderate minimatch advisories through the TypeScript ESLint dependency tree. `typescript-eslint` was upgraded to 8.74.0; the regenerated lockfile resolves minimatch to 11.0.10. The subsequent audit at the moderate threshold passed.
 - GitHub Actions in CI and Security are pinned to verified full commit SHAs; Dependabot monitors GitHub Actions updates.
 - Gitleaks completed successfully on the development branch.
-- Dependency Review is configured for pull requests. No open pull request exists, so its PR-specific check has not yet had a natural execution. This does not invalidate the completed lockfile audit or Gitleaks evidence.
+- Dependency Review is configured for pull requests. No open pull request existed at acceptance, so its PR-specific check had not yet had a natural execution. This does not invalidate the completed lockfile audit or Gitleaks evidence.
 
-## Remaining owner acceptance
+## Formal owner acceptance
 
-1. **Formal acceptance:** the owner must review this evidence and explicitly accept G0.
+On **2026-12-06**, the project owner explicitly stated: **"I accept the work."**
 
-The dependency-review action is configured for future pull requests; GitHub's Dependency Graph feature must be enabled in repository Settings for its API-backed review to operate.
+This constitutes formal owner acceptance of M001/G0. The engineering evidence and the owner's approval are recorded; **G0 is accepted and M002 is authorised to begin**.
 
-No Netcash payment operation has been implemented. M002 remains gated until G0 is formally accepted.
+## Post-acceptance operational follow-up
+
+The dependency-review action is configured for future pull requests. GitHub's Dependency Graph feature should be enabled in repository Settings so that the API-backed PR review can operate. This is a follow-up control, not an outstanding acceptance condition.
+
+No Netcash payment operation has been implemented. M002 begins with authoritative wire-contract discovery; endpoint implementation remains governed by the subsequent contract and design gates.
