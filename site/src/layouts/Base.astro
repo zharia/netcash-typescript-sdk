@@ -1,0 +1,41 @@
+---
+const { title = 'Netcash TypeScript SDK', description = 'A careful, strongly typed TypeScript interface to selected Netcash payment protocols.' } = Astro.props;
+const nav = [
+  { href: '/', label: 'Overview' },
+  { href: '/guide/', label: 'Developer guide' },
+  { href: '/architecture/', label: 'Architecture' },
+  { href: '/security/', label: 'Security' },
+  { href: '/api-lab/', label: 'API laboratory' },
+  { href: '/roadmap/', label: 'Roadmap' },
+];
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071426" />
+    <meta name="description" content={description} />
+    <title>{title} · Netcash SDK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href={import.meta.env.BASE_URL + 'styles/global.css'} />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={import.meta.env.BASE_URL}><span class="brand-mark">N</span><span>NETCASH <b>SDK</b></span></a>
+      <nav aria-label="Main navigation">
+        {nav.map(item => <a class:list={[{ active: path === item.href || (item.href !== '/' && path.startsWith(item.href)) }]} href={import.meta.env.BASE_URL.replace(/\/$/, '') + item.href}>{item.label}</a>)}
+      </nav>
+      <a class="top-github" href="https://github.com/zharia/netcash-typescript-sdk/tree/development" target="_blank" rel="noreferrer">View source ↗</a>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <div><a class="brand" href={import.meta.env.BASE_URL}><span class="brand-mark">N</span><span>NETCASH <b>SDK</b></span></a><p>Clear contracts. Careful boundaries. Better payment integrations.</p></div>
+      <div class="footer-links"><a href="https://github.com/zharia/netcash-typescript-sdk">GitHub</a><a href="https://www.netcash.co.za/">Netcash</a><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></div>
+      <small>Independent community project. Not affiliated with or endorsed by Netcash. Netcash is a trademark of its respective owner.</small>
+    </footer>
+  </body>
+</html>
