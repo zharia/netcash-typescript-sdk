@@ -2,12 +2,12 @@
 
 **Status:** **Blocked — not accepted**  
 **Branch:** development  
-**Review basis:** M009-S001 audit and current CI/security evidence  
+**Review basis:** M009-S001 audit, post-merge CI/Security evidence and current provider-contract record  
 **Scope:** Current P0 only: hosted Pay Now form construction, dynamic Scan to Pay URL construction and Notify syntax parsing.
 
 ## Decision
 
-G4 cannot pass on the evidence currently available. The SDK's local code and package hygiene are materially improved and CI is green, but the critical callback authenticity gap and provider interoperability evidence gaps remain unresolved.
+G4 cannot pass on the evidence currently available. The SDK's local code and package hygiene are materially improved and post-merge CI/Security checks are green, but the critical callback authenticity gap and provider interoperability evidence gaps remain unresolved.
 
 This is an evidence-based blocked gate, not an approval request for the owner to inspect routine implementation files.
 
@@ -33,6 +33,8 @@ This is an evidence-based blocked gate, not an approval request for the owner to
 - P0 threat model and controlled sandbox evidence plan are documented.
 - CI, dependency audit, Gitleaks and three-platform Nix verification evidence recorded.
 - Package dry-run inspected; no publish action exists or was invoked.
+- Post-merge CI [47686538901](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47686538901) and Security [47686538883](https://github.com/zharia/netcash-typescript-sdk/actions/runs/47686538883) passed on main merge commit `c523b9aa8768bf4a14969f099f40fcbfc72ab63c`.
+- A consolidated [Netcash clarification dossier](../../docs/security/netcash-clarification-dossier.md) is prepared but not yet submitted.
 
 ## Scope guard
 
