@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  NetcashContractError,
+  NetcashParseError,
   NetcashSdkError,
   NetcashValidationError,
   parseMerchantToken,
@@ -52,4 +54,10 @@ test('validation errors do not expose rejected credential values', () => {
       return true;
     },
   );
+});
+
+test('SDK error classes expose stable safe codes', () => {
+  assert.equal(new NetcashParseError().code, 'NETCASH_PARSE');
+  assert.equal(new NetcashContractError().code, 'NETCASH_CONTRACT');
+  assert.equal(new NetcashValidationError(['amount.value']).code, 'NETCASH_VALIDATION');
 });

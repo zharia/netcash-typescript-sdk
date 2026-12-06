@@ -1,6 +1,6 @@
 # M004 — Core SDK Infrastructure
 
-**Status:** In progress  
+**Status:** Implementation complete; cross-platform verification in progress  
 **Authorisation:** M003 G2 accepted by owner on 2026-12-06  
 **Branch:** development
 

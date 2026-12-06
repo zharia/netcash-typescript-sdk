@@ -1,6 +1,6 @@
 # M003 — Ontology and Public API Design
 
-**Status:** Design package complete; G2 review prepared  
+**Status:** **Accepted — G2 signed off 2026-12-06**  
 **Dependency:** M002 G1 accepted 2026-12-06  
 **Scope authorisation:** M003 design
 
@@ -38,4 +38,4 @@ The detailed validation semantics, error model, source layout and unresolved con
 
 ## Gate position
 
-The design package is complete and ready for G2 decision. No implementation has been started. The G2 review record is maintained in [G2-REVIEW.md](G2-REVIEW.md). M004 implementation planning follows G2 acceptance; the provider-contract unknowns remain explicit and continue to constrain feature implementation.
+G2 was accepted by the owner on 2026-12-06. M004 core SDK infrastructure is authorised and in progress. The acceptance record is maintained in [G2-REVIEW.md](G2-REVIEW.md). Provider-contract unknowns remain explicit and continue to constrain feature implementation.
