@@ -1,4 +1,4 @@
-/** Public core primitives and Pay Now eCommerce API. */
+/** Public core primitives and Netcash Pay Now APIs. */
 export {
   NetcashContractError,
   NetcashParseError,
@@ -22,3 +22,5 @@ export {
   PAY_NOW_ECOMMERCE_ACTION,
 } from './pay-now/ecommerce/checkout-form.js';
 export type { HostedCheckoutForm, PayNowCheckoutInput } from './pay-now/ecommerce/checkout-form.js';
+export { createScanToPayUrl, SCAN_TO_PAY_ACTION } from './pay-now/scan-to-pay/qr-url.js';
+export type { ScanToPayInput } from './pay-now/scan-to-pay/qr-url.js';

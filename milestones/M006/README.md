@@ -1,6 +1,6 @@
 # M006 — Scan to Pay Dynamic QR
 
-**Status:** In progress — M006-S001  
+**Status:** Implementation complete; verification and G3 review in progress  
 **Prerequisites:** M002 G1, M003 G2, M004 core infrastructure and M005 G3 accepted  
 **Branch:** development
 
@@ -8,14 +8,14 @@
 
 Implement a pure builder for the documented Netcash dynamic Scan to Pay URL. The SDK constructs the payment URL; the integrating application renders the QR image and owns its display/lifecycle.
 
-## Included
+## Delivered
 
 - Purpose-bound MerchantToken and Software Vendor Key inputs.
 - Exact decimal-string ZAR amount, without inferred provider range or precision.
 - Required unique merchant reference, with uniqueness remaining caller-owned.
 - Documented query parameter casing: MerchantToken, M2, Amount, P2, Extra1, Extra2 and Extra3.
 - Standards-based URLSearchParams encoding and deterministic parameter insertion order.
-- Tests for required/optional parameters, reserved characters, non-ASCII values and safe validation errors.
+- Runtime tests for required/optional parameters, reserved characters, non-ASCII values and safe validation errors.
 - Public exports, API docs, contract profile and coverage updates.
 
 ## Conservative constraints
@@ -33,10 +33,20 @@ Implement a pure builder for the documented Netcash dynamic Scan to Pay URL. The
 - Constructing a QR URL does not mean that the payer has paid.
 - Callback omissions, authenticity, replay, retry and configuration ambiguities remain in M002 limitations.
 
+## Implemented files
+
+- src/pay-now/scan-to-pay/qr-url.ts
+- src/index.ts
+- tests/scan-to-pay.test.mjs
+- docs/architecture/public-api.md
+- contracts/scan-to-pay.md
+- docs/api/coverage-matrix.md
+
 ## Exit criteria
 
-- [ ] Pure URL builder with fixed Netcash endpoint.
-- [ ] Runtime and compile-time tests pass.
-- [ ] API docs, contract profile and coverage matrix updated.
-- [ ] CI and security checks pass.
+- [x] Pure URL builder with fixed Netcash endpoint.
+- [x] Runtime validation and type-safe public API implemented.
+- [x] Runtime and compile-time tests authored.
+- [x] API docs, contract profile and coverage matrix updated.
+- [ ] CI, security and required checks pass on the final commit.
 - [ ] G3 feature review evidence prepared.

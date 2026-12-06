@@ -56,6 +56,20 @@ Implementation proceeds in dependency order: core primitives (M004), Pay Now eCo
 
 The public builder is `createScanToPayUrl(input: ScanToPayInput): URL`. It returns a URL for the fixed Netcash dynamic QR endpoint and appends MerchantToken, M2, Amount and P2, followed by optional Extra1–Extra3 using URLSearchParams. It does not render an image, submit a payment or confirm payment. The issued ISV SVK is used for M2; the published non-ISV default is never embedded. Amount text is preserved, while QR amount bounds/precision and P2 length/charset remain unresolved.
 
+Example:
+
+```ts
+const qrUrl = createScanToPayUrl({
+  merchantToken: parseMerchantToken(merchantTokenValue),
+  softwareVendorKey: parseSoftwareVendorKey(issuedSoftwareVendorKey),
+  amount: parseZARAmount({ currency: 'ZAR', value: '125.00' }),
+  reference: 'INVOICE-2026-001',
+  extra1: 'POS-01',
+});
+
+// Render qrUrl.toString() as a QR code in the consuming application.
+```
+
 ## 3. Contract decisions that remain gated
 
 | Question | Design treatment |
