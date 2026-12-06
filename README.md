@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. The initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR integrations.
 
-> **Project status: M001 engineering foundation complete; formal G0 acceptance pending.** The repository includes its pinned dependency and Nix locks, reproducible development environment, CI/security workflows and verification evidence. Apache License 2.0 has been selected and applied. No payment operation is production-ready.
+> **Project status: M001 accepted; M002 API contract research is ready to begin.** The repository includes its pinned dependency and Nix locks, reproducible development environment, CI/security workflows and verified foundation. Apache License 2.0 is applied. No payment operation is production-ready.
 
 ## Project principles
 
@@ -22,7 +22,7 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 ## Development status
 
-The repository foundation is implemented under [M001](milestones/M001/README.md). M001 engineering checks have passed; formal G0 acceptance remains an owner-controlled gate. M002 API contract work remains blocked until that acceptance is explicit. Do not implement undocumented behaviour.
+M001 has been formally accepted following owner review of its G0 verification evidence. M002 is authorised to begin with authoritative Netcash API contract research. Do not implement undocumented behaviour or treat browser returns as proof of payment.
 
 ## Documentation
 
