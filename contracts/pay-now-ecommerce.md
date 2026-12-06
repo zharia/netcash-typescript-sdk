@@ -1,6 +1,6 @@
 # Pay Now eCommerce — Wire Contract
 
-**Status:** Research-complete draft; not approved for implementation. **Evidence snapshot:** 2026-12-06.  
+**Status:** Research-complete wire-contract draft; M003 G2 authorises a conservative M005 implementation profile. Provider ambiguities remain open and are not silently resolved. **Evidence snapshot:** 2026-12-06.  
 **Endpoint:** `https://paynow.netcash.co.za/site/paynow.aspx`  
 **Protocol:** Browser-originated HTML form POST.
 

@@ -9,4 +9,4 @@ Store concise source metadata, contract snapshots, schemas and synthetic fixture
 - [Notification and lifecycle contract](notification-lifecycle.md)
 - [Synthetic fixtures](fixtures/README.md)
 
-These are research-complete drafts, not owner-approved implementation specifications. Provider documentation is internally inconsistent; see [known limitations](../docs/api/known-limitations.md). No production endpoint implementation is authorised by these documents alone.
+These are research-complete wire-contract drafts. M003 G2 authorises conservative P0 implementation within the accepted public API; it does not close provider ambiguities or constitute proof of sandbox interoperability. See [known limitations](../docs/api/known-limitations.md).

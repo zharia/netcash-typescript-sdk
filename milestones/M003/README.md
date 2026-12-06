@@ -17,7 +17,7 @@ Turn the accepted M002 research into a coherent Netcash-specific domain ontology
 - [M002 wire contracts](../../contracts/README.md)
 - [Known limitations](../../docs/api/known-limitations.md)
 
-## Proposed API boundaries
+## Accepted API boundaries
 
 1. Pure hosted-checkout form builder; no network submission.
 2. Pure Scan to Pay URL builder; no QR image rendering.
@@ -38,4 +38,4 @@ The detailed validation semantics, error model, source layout and unresolved con
 
 ## Gate position
 
-G2 was accepted by the owner on 2026-12-06. M004 core SDK infrastructure is authorised and in progress. The acceptance record is maintained in [G2-REVIEW.md](G2-REVIEW.md). Provider-contract unknowns remain explicit and continue to constrain feature implementation.
+G2 was accepted by the owner on 2026-12-06. ADR-0001 is accepted. M004 core SDK infrastructure has been completed and M005 is authorised to begin. The acceptance record is maintained in [G2-REVIEW.md](G2-REVIEW.md). Provider-contract unknowns remain explicit and continue to constrain feature implementation.

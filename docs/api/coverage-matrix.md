@@ -1,8 +1,10 @@
 # API Coverage Matrix
 
-No operations are implemented. M002 contract discovery is complete at documentation-evidence level; sandbox verification and critical security details remain outstanding.
+Core SDK primitives are implemented and verified. Provider payment operations remain unimplemented; M002 contract discovery is complete at documentation-evidence level, while sandbox verification and critical security details remain outstanding.
 
 | Capability | Protocol | Discovery | Contract artifact | Implementation | Tests / evidence | Release |
+|---|---|---|---|---|---|---|
+| Core errors, validation, exact ZAR amount and credential brands | TypeScript package API | M003 design accepted | Public API design | Implemented | Runtime and compile-time tests; CI/security passed | Internal foundation only |
 |---|---|---|---|---|---|---|
 | Pay Now eCommerce form | HTML form POST | Complete from official docs | Draft complete | Not started | Synthetic fixture only; casing/Budget/amount tests pending | Blocked |
 | Card hosted checkout | Pay Now eCommerce | Complete from official docs | Draft complete | Not started | Test-mode examples documented; no sandbox run | Blocked |
