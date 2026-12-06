@@ -17,8 +17,8 @@
   "files": ["dist", "README.md", "LICENSE*"],
   "scripts": {
     "clean": "node scripts/clean.mjs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --write \"src/**/*.{ts,mjs}\" \"tests/**/*.{ts,mjs}\" \"*.{js,mjs,json,yml,yaml}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,mjs}\" \"tests/**/*.{ts,mjs}\" \"*.{js,mjs,json,yml,yaml}\"",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
@@ -33,6 +33,6 @@
     "globals": "16.2.0",
     "prettier": "3.5.3",
     "typescript": "5.8.3",
-    "typescript-eslint": "8.34.0"
+    "typescript-eslint": "8.34.0",\n    "@types/node": "24.0.10"
   }
 }
