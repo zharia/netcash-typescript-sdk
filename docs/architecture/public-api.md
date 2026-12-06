@@ -135,7 +135,11 @@ Use a small hierarchy:
 
 Do not create transport, retry, authentication or payment-state errors until those operations exist and have evidence-backed semantics.
 
-## 7. Test/live configuration\n\nNetcash Test Mode is configured in the merchant's NetConnector account. The SDK cannot toggle or verify this remote setting. P0 documents the merchant-side setup and testability limits; it must not offer a local boolean that falsely implies the provider is in test mode. Any future local mode metadata must be caller-declared and clearly distinguished from verified remote configuration.\n\n## 8. Explicit non-goals
+## 7. Test/live configuration
+
+Netcash Test Mode is configured in the merchant's NetConnector account. The SDK cannot toggle or verify this remote setting. P0 documents the merchant-side setup and testability limits; it must not offer a local boolean that falsely implies the provider is in test mode. Any future local mode metadata must be caller-declared and clearly distinguished from verified remote configuration.
+
+## 8. Explicit non-goals
 
 No generic provider abstraction, network client, hosted-page scraping, QR rendering, webhook server, callback authentication, merchant persistence, fulfilment, settlement model, tokenisation, refunds, subscriptions, payment requests, automatic retry or RequestTrace lookup.
 
