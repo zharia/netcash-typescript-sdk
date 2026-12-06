@@ -5,28 +5,23 @@ import type {
   ZARAmount,
 } from '../src/index.js';
 
-declare const serviceKey: PayNowServiceKey;
-declare const softwareVendorKey: SoftwareVendorKey;
-declare const merchantToken: MerchantToken;
+type Assert<T extends true> = T;
+type IsAssignable<From, To> = [From] extends [To] ? true : false;
 
-function acceptsServiceKey(_value: PayNowServiceKey): void {}
-function acceptsSoftwareVendorKey(_value: SoftwareVendorKey): void {}
-function acceptsMerchantToken(_value: MerchantToken): void {}
+export type CredentialRolesAreDistinct = Assert<
+  IsAssignable<PayNowServiceKey, SoftwareVendorKey> extends false
+    ? IsAssignable<PayNowServiceKey, MerchantToken> extends false
+      ? IsAssignable<SoftwareVendorKey, MerchantToken> extends false
+        ? true
+        : false
+      : false
+    : false
+>;
 
-acceptsServiceKey(serviceKey);
-acceptsSoftwareVendorKey(softwareVendorKey);
-acceptsMerchantToken(merchantToken);
+export type ZARAmountRequiresDecimalText = Assert<
+  IsAssignable<number, ZARAmount['value']> extends false ? true : false
+>;
 
-// @ts-expect-error Pay Now service keys and SVKs are distinct credential roles.
-acceptsServiceKey(softwareVendorKey);
-// @ts-expect-error Merchant Tokens are not Pay Now service keys.
-acceptsServiceKey(merchantToken);
-// @ts-expect-error A Pay Now service key is not an SVK.
-acceptsSoftwareVendorKey(serviceKey);
-
-const validAmount: ZARAmount = { currency: 'ZAR', value: '123.45' };
-void validAmount;
-
-// @ts-expect-error Monetary values are represented as decimal strings, never numbers.
-const invalidAmount: ZARAmount = { currency: 'ZAR', value: 123.45 };
-void invalidAmount;
+export type ZARAmountCurrencyIsLiteralZAR = Assert<
+  IsAssignable<'ZAR', ZARAmount['currency']>
+>;
