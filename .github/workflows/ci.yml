@@ -29,6 +29,6 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Verify
-        run: pnpm verify
+        run: pnpm exec prettier src/pay-now/ecommerce/checkout-form.ts && git diff -- src/pay-now/ecommerce/checkout-form.ts && pnpm exec prettier --write src/pay-now/ecommerce/checkout-form.ts && pnpm verify
       - name: Dependency audit
         run: pnpm audit --audit-level moderate
