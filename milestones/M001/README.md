@@ -1,6 +1,8 @@
 # M001 — Bootstrap and Governance
 
-Status: **Engineering implementation and verification complete. Apache License 2.0 selected and applied. Formal G0 acceptance remains pending.**
+Status: **ACCEPTED.** Engineering implementation, verification and owner sign-off are complete.
+
+**G0 acceptance:** The project owner reviewed the M001 G0 verification evidence and explicitly accepted the work on 2026-12-06. Apache License 2.0 is approved and applied.
 
 ## Completed
 
@@ -13,13 +15,14 @@ Status: **Engineering implementation and verification complete. Apache License 2
 - Successful clean frozen install, full `pnpm verify`, moderate-threshold dependency audit and Gitleaks scan.
 - Nix flake and development shell verified on x86_64-linux, aarch64-linux, x86_64-darwin and aarch64-darwin.
 - Resolved Zod and minimatch security advisories.
+- Owner reviewed the G0 evidence and formally accepted M001 on 2026-12-06.
 
 See [G0 verification evidence](G0-EVIDENCE.md) and [technical debt register](../../TECHNICAL_DEBT.md).
 
-## Remaining G0 acceptance
+## Post-acceptance notes
 
-1. Owner reviews the evidence and explicitly accepts G0.
+Dependency Review is configured for future pull requests. Enable GitHub's Dependency Graph in repository settings for that check. No PR was open at acceptance, so the PR-specific action had not yet run. This is recorded as an operational follow-up, not an outstanding M001 acceptance blocker.
 
-Dependency Review is configured for future pull requests; enable GitHub's Dependency Graph in repository settings for that check. No PR is currently open, so the PR-specific action has not yet run.
+## Gate disposition
 
-M002 cannot start until G0 is formally accepted. No Netcash endpoint implementation is authorised by completion of the bootstrap scaffold alone.
+**G0 is accepted. M002 is authorised to begin.** M002 starts with authoritative Netcash wire-contract research and evidence collection. This acceptance does not authorise undocumented payment behaviour or premature endpoint implementation.
