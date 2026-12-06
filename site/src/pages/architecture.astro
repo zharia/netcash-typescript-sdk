@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Architecture">
+  <div class="page"><header class="page-head"><div class="kicker">DOCUMENTATION / 02</div><h1>Architecture by protocol, not abstraction.</h1><p>A compact ESM TypeScript library whose public boundaries correspond to the actual Netcash integration surfaces.</p></header>
+  <article class="prose">
+    <h2>System context</h2><pre><code>Merchant application
+  ├─ owns order / invoice / payment-attempt state
+  ├─ owns persistence, ingress and fulfilment controls
+  └─ uses the SDK
+       ├─ core       → validation, errors, exact ZAR
+       ├─ credentials→ purpose-bound credential types
+       ├─ pay-now    → hosted form descriptor
+       ├─ scan-to-pay→ dynamic URL construction
+       └─ notifications → syntax parser only
+
+Netcash
+  ├─ hosted Pay Now form endpoint
+  ├─ dynamic Scan to Pay endpoint
+  └─ asynchronous form-urlencoded notification</code></pre>
+    <h2>Pure transformations</h2><p>The P0 operations are deterministic transformations: validated input into a hosted form description; validated input into a URL; and raw form-urlencoded data into an ordered pair representation. They perform no network request, browser navigation, persistence, fulfilment or payment-state mutation.</p>
+    <h2>Why no generic payment-provider interface?</h2><p>A generic abstraction at this stage would conceal meaningful differences in transport, field semantics, lifecycle and evidence. The project deliberately models Netcash's actual concepts and leaves any future cross-provider abstraction to a separate layer with demonstrated need.</p>
+    <h2>Domain distinctions</h2><p>Payment intention, payment instruction, payment attempt, provider transaction evidence, browser return, asynchronous notification and settlement evidence are not interchangeable. The merchant application owns the durable domain model and state transitions.</p>
+    <h2>Protocol contracts</h2><div class="table-wrap"><table><thead><tr><th>Surface</th><th>Protocol</th><th>SDK boundary</th></tr></thead><tbody><tr><td>Pay Now</td><td>HTML form POST</td><td>Form action, method, target and fields</td></tr><tr><td>Scan to Pay</td><td>HTTPS URL parameters</td><td>URL construction and encoding</td></tr><tr><td>Notify</td><td>application/x-www-form-urlencoded</td><td>Ordered, duplicate-preserving parser</td></tr><tr><td>NIWS / SOAP</td><td>SOAP/XML and NIF</td><td>Outside P0; separate assessment</td></tr></tbody></table></div>
+    <h2>Extension policy</h2><p>M008 assessed additional Netcash services and identified Full Daily Statement reconciliation as the strongest future candidate. It is not implemented or authorised for scope expansion. Any new service requires source discovery, contract evidence, complexity/security assessment and an owner-approved design decision.</p>
+    <p>Read the <a href="https://github.com/zharia/netcash-typescript-sdk/blob/development/docs/architecture/overview.md">architecture overview</a>, <a href="https://github.com/zharia/netcash-typescript-sdk/blob/development/docs/architecture/public-api.md">public API contract</a> and <a href="https://github.com/zharia/netcash-typescript-sdk/blob/development/docs/ontology/netcash-domain-model.md">domain ontology</a>.</p>
+  </article></div>
+</Base>
