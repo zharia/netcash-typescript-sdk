@@ -39,17 +39,13 @@ function parseFormBody(body: string): PayNowNotificationPair[] {
  * Parse form-urlencoded syntax without authenticating or interpreting provider status fields.
  * The result is untrusted input and must not directly drive fulfilment or payment state.
  */
-export function parsePayNowNotification(
-  input: string | URLSearchParams,
-): ParsedPayNowNotification {
+export function parsePayNowNotification(input: string | URLSearchParams): ParsedPayNowNotification {
   let pairs: PayNowNotificationPair[];
 
   if (typeof input === 'string') {
     pairs = parseFormBody(input);
   } else if (input instanceof URLSearchParams) {
-    pairs = Array.from(input.entries(), ([name, value]) =>
-      Object.freeze([name, value] as const),
-    );
+    pairs = Array.from(input.entries(), ([name, value]) => Object.freeze([name, value] as const));
   } else {
     throw new NetcashParseError();
   }

@@ -29,6 +29,6 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Verify
-        run: pnpm exec prettier --write src/notifications/parse-notification.ts tests/notifications.test.mjs && cat src/notifications/parse-notification.ts tests/notifications.test.mjs && pnpm verify
+        run: pnpm verify
       - name: Dependency audit
         run: pnpm audit --audit-level moderate

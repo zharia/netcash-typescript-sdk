@@ -1,9 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  NetcashParseError,
-  parsePayNowNotification,
-} from '../dist/index.js';
+import { NetcashParseError, parsePayNowNotification } from '../dist/index.js';
 
 test('preserves order, duplicate keys and unknown provider fields', () => {
   const parsed = parsePayNowNotification(
@@ -65,11 +62,14 @@ test('freezes the parsed representation and does not expose raw input in errors'
   assert.equal(Object.isFrozen(parsed.pairs[0]), true);
 
   const sensitive = 'private-secret-payload%';
-  assert.throws(() => parsePayNowNotification(sensitive), (error) => {
-    assert.ok(error instanceof NetcashParseError);
-    assert.equal(error.message.includes(sensitive), false);
-    return true;
-  });
+  assert.throws(
+    () => parsePayNowNotification(sensitive),
+    (error) => {
+      assert.ok(error instanceof NetcashParseError);
+      assert.equal(error.message.includes(sensitive), false);
+      return true;
+    },
+  );
 });
 
 test('rejects values outside the declared input types at runtime', () => {
