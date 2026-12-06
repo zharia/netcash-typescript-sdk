@@ -47,15 +47,10 @@ test('encodes reserved and non-ASCII query values without losing data', () => {
   assert.equal(url.searchParams.get('Extra1'), input.extra1);
   assert.equal(url.searchParams.get('Extra2'), input.extra2);
   assert.equal(url.searchParams.get('Extra3'), input.extra3);
-  assert.deepEqual([...url.searchParams.keys()], [
-    'MerchantToken',
-    'M2',
-    'Amount',
-    'P2',
-    'Extra1',
-    'Extra2',
-    'Extra3',
-  ]);
+  assert.deepEqual(
+    [...url.searchParams.keys()],
+    ['MerchantToken', 'M2', 'Amount', 'P2', 'Extra1', 'Extra2', 'Extra3'],
+  );
 });
 
 test('omits absent optional fields', () => {
@@ -79,10 +74,7 @@ test('rejects missing credentials, amount and reference', () => {
     () => createScanToPayUrl({ ...baseInput, amount: { currency: 'ZAR', value: 5 } }),
     NetcashValidationError,
   );
-  assert.throws(
-    () => createScanToPayUrl({ ...baseInput, reference: '' }),
-    NetcashValidationError,
-  );
+  assert.throws(() => createScanToPayUrl({ ...baseInput, reference: '' }), NetcashValidationError);
 });
 
 test('rejects unsupported properties rather than silently accepting them', () => {

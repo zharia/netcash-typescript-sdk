@@ -3,8 +3,7 @@ import { zarAmountSchema, type ZARAmount } from '../../core/amount.js';
 import { parseInput } from '../../core/validation.js';
 import type { MerchantToken, SoftwareVendorKey } from '../../credentials/credentials.js';
 
-export const SCAN_TO_PAY_ACTION =
-  'https://paynow.netcash.co.za/Site/PayNowQR.aspx' as const;
+export const SCAN_TO_PAY_ACTION = 'https://paynow.netcash.co.za/Site/PayNowQR.aspx' as const;
 
 const qrInputSchema = z
   .object({
