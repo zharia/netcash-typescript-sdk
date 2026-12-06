@@ -1,0 +1,12 @@
+title = "Netcash TypeScript SDK secret scanning"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known non-secret examples and documentation"
+paths = [
+  '''\.env\.example$''',
+  '''docs/.*\.md$''',
+  '''milestones/.*\.md$''',
+]
