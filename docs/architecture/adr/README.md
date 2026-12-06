@@ -6,4 +6,4 @@ Use one numbered ADR per material decision. Each record states context, evidence
 
 | ADR | Decision | Status |
 |---|---|---|
-| ADR-0001 | Pure, protocol-specific P0 API boundaries | Proposed — M003 G2 |
+| [ADR-0001](0001-pure-protocol-specific-api.md) | Pure, protocol-specific P0 API boundaries | Proposed — M003 G2 |
