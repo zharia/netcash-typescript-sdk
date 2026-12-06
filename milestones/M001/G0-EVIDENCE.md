@@ -2,7 +2,8 @@
 
 **Evidence date:** 2026-12-06  
 **Target branch:** `development`  
-**Acceptance status:** **Engineering evidence complete; formal G0 acceptance is awaiting the project owner's licence decision and approval.**
+**Licence:** Apache License 2.0 (`Apache-2.0`), selected by the project owner and applied in `LICENSE` and `package.json`.  
+**Acceptance status:** **Engineering evidence complete; formal G0 acceptance remains pending owner review.**
 
 ## Reproducible toolchain
 
@@ -14,6 +15,7 @@
 | Nix input lock | `flake.lock` pins nixpkgs revision `b6018f87da91d19d0ab4cf979885689b469cdd41` | Passed |
 | Nix flake | `nix flake check` | Passed on all four declared systems |
 | Nix development shell | Exact Node.js 24.18.0 and Corepack pnpm 10.12.1 asserted | Passed on all four declared systems |
+| Licence | Apache License 2.0 full text in `LICENSE`; SPDX metadata in `package.json` | Applied at owner's direction |
 
 Supported Nix systems verified on GitHub-hosted runners:
 
@@ -46,9 +48,8 @@ All checks completed successfully. The Nix matrix performed `nix flake check` an
 
 ## Remaining owner acceptance
 
-1. **Licence decision:** the repository remains `UNLICENSED`. The owner must explicitly choose and approve the licence grant before a licence file or public reuse terms are added.
-2. **Formal acceptance:** the owner must review this evidence and explicitly accept G0.
+1. **Formal acceptance:** the owner must review this evidence and explicitly accept G0.
 
 The dependency-review action is configured for future pull requests; GitHub's Dependency Graph feature must be enabled in repository Settings for its API-backed review to operate.
 
-No Netcash payment operation has been implemented. M002 remains gated until the owner resolves the licence decision and formally accepts G0.
+No Netcash payment operation has been implemented. M002 remains gated until G0 is formally accepted.
