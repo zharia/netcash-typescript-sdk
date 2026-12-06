@@ -4,7 +4,7 @@
 
 | Tool | Pin |
 |---|---:|
-| Node.js | 24.13.0 |
+| Node.js | 24.18.0 |
 | pnpm | 10.12.1 |
 | TypeScript | 5.8.3 |
 | Zod | 4.6.6 |
