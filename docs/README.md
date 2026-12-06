@@ -7,6 +7,7 @@
 - [Ontology](ontology/README.md)
 - [API source register](api/source-register.md)
 - [API coverage](api/coverage-matrix.md)
+- [Additional services assessment](api/additional-services-assessment.md)
 - [Known limitations](api/known-limitations.md)
 - [Pay Now eCommerce contract](../contracts/pay-now-ecommerce.md)
 - [Scan to Pay contract](../contracts/scan-to-pay.md)

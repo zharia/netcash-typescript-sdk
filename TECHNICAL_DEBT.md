@@ -8,3 +8,16 @@
 | TD-004 | Pin GitHub Actions to reviewed immutable commit SHAs | Mutable action tags weaken supply-chain reproducibility | G0 | **Resolved** — workflow actions pinned to verified full SHAs; Dependabot monitors updates |
 | TD-005 | Confirm pinned Node/pnpm/tool versions and dependency compatibility through clean install and verify | Manifest pins alone do not prove the toolchain works together | G0 | **Resolved** — frozen install and full verification passed; exact Node/pnpm versions verified on all four Nix systems |
 | TD-006 | Run dependency audit and secret scan; review findings | Security evidence required before G0 | G0 | **Resolved** — Zod and minimatch advisories remediated; moderate-threshold audit and Gitleaks passed; dependency review configured for PRs |
+
+
+## Deferred service-extension debt
+
+| ID | Item | Impact | Resolution gate | Status |
+|---|---|---|---|---|
+| TD-007 | No NIWS/WCF SOAP client or protocol-specific XML boundary | Blocks CreateInvoice, refunds, subscriptions, statements and other NIWS methods | Separate owner-approved architecture milestone | Deferred — intentionally outside P0 |
+| TD-008 | No NIF builder/parser, file-token polling or NIWS asynchronous lifecycle | Blocks batch billing/refunds and statement retrieval | Dedicated NIF contract and reliability design | Deferred |
+| TD-009 | Netcash Statement transaction-code, fee, sign and settlement mapping not modelled | No authoritative local reconciliation ledger | Statement-reconciliation discovery and fixtures | Candidate — highest-priority extension |
+| TD-010 | Refund rail coverage and refund state lifecycle differ across official pages | Risk of promising unsupported refund behaviour or treating request as settlement | Netcash written confirmation and controlled tests | Open |
+| TD-011 | Subscription Test Mode guidance conflicts between current eCommerce page and April 2026 newsletter | Subscription sandbox strategy cannot be asserted | Netcash clarification and sandbox evidence | Open |
+| TD-012 | Tokenisation GUI/Vault request and response contract not sufficiently captured | PCI/security boundary cannot be designed safely | Full official specification and PCI scope assessment | Deferred |
+| TD-013 | RequestTrace lookup authentication, schema and reliability remain incomplete | Cannot use as authenticated payment evidence | Dedicated contract discovery | Open |

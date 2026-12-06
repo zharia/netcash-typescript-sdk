@@ -26,6 +26,12 @@ Unknown means insufficient evidence, not necessarily unsupported. Status as at 2
 | NCQ-020 | RequestTrace lookup auth, schema, errors, limits and reliability | Reconciliation | Separate contract and controlled test | Candidate/open |
 | NCQ-021 | Credential validation cadence and NIWS_Partner details | Configuration lifecycle | Separate NIWS contract and scope approval | Candidate/open |
 | NCQ-022 | Applicability of unpaid-code catalogue to Pay Now checkout declines | Status semantics | Netcash confirmation; current page is general/debit-order focused | Excluded from checkout enum |
+| NCQ-023 | Refund rail coverage differs between detailed refund pages and April 2026 newsletter | Refund scope and financial safety | Current method-specific specification and controlled tests for each rail | Open; refunds deferred |
+| NCQ-024 | Subscription Test Mode: eCommerce page says live-only while April 2026 newsletter says fully testable | Testability and lifecycle assurance | Netcash clarification and controlled sandbox evidence | Open; subscriptions deferred |
+| NCQ-025 | NIWS SOAP request/response contracts, WSDL versioning and endpoint-specific auth not yet captured | Protocol interoperability | WSDLs, authoritative examples and endpoint-specific contract tests | Deferred outside P0 |
+| NCQ-026 | Tokenisation GUI/Vault full request, response and token lifecycle contract not captured | PCI/security boundary | Complete official specification and security assessment | Deferred outside P0 |
+| NCQ-027 | Statement transaction type, fee, reversal, sign and settlement mapping not modelled | Reconciliation correctness | Full statement examples, transaction code list and accounting guidance | Candidate for separate design |
+| NCQ-028 | CreateInvoice XML schema/version, batch invoice lifecycle and IgnoreAmount resubmission semantics need implementation-level fixtures | Payment request interoperability | XSD version pin, controlled sandbox and duplicate/resubmission tests | Deferred |
 
 ## Implementation blockers
 

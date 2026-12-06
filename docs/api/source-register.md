@@ -15,6 +15,12 @@ Research snapshot: 2026-12-06. Official pages were re-opened during M002; pages 
 | NC-009 | Pay Now TOC TEST | https://api.netcash.co.za/inbound-payments/pay-now/toctest/ | Form fields, callbacks, trace lookup, testing |
 | NC-010 | Pay Now Notify Response | https://api.netcash.co.za/inbound-payments/pay-now/notify-response/ | Returned fields and method codes |
 | NC-011 | Unpaid Code Descriptions | https://api.netcash.co.za/value-added-services/unpaid-codes/ | General unpaid/debit-order code catalogue; not a Pay Now decline enum |
+| NC-012 | Single Line Pay Now Refund | https://api.netcash.co.za/inbound-payments/pay-now/card-single-line-refund/ | Synchronous refund request and manual authorisation |
+| NC-013 | Batch Pay Now Refund | https://api.netcash.co.za/inbound-payments/pay-now/payment-refunds/ | NIF batch refund, load report and manual authorisation |
+| NC-014 | Netcash API Change Log | https://api.netcash.co.za/changelog/ | Recent API change evidence, including refund additions |
+| NC-015 | Netcash Statement | https://api.netcash.co.za/standard-integration/netcash-statement/ | Full daily and interim reconciliation statements |
+| NC-016 | Netcash Programmers Guide | https://api.netcash.co.za/netcash-programmers-guide-v2/ | SOAP/NIWS/NIF protocols, service keys and polling/postbacks |
+| NC-017 | April 2026 Netcash Newsletter | https://api.netcash.co.za/april-newsletter-2026/ | Refund rail expansion and subscription Test Mode update |
 
 ## Evidence snapshot
 
