@@ -38,7 +38,6 @@ flowchart LR
   Form -->|"HTML form POST by payer browser"| Hosted
   QR -->|"QR URL rendered by merchant app"| QRService
   Hosted -->|"Browser return (not proof)"| Web
-  Netcash --> Notify
   Notify -->|"Untrusted form-urlencoded POST"| Ingress
   Ingress --> Parser
   Parser -->|"Parsed fields; authenticity not established"| Policy
