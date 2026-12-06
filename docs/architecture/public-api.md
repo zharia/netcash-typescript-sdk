@@ -135,11 +135,11 @@ Use a small hierarchy:
 
 Do not create transport, retry, authentication or payment-state errors until those operations exist and have evidence-backed semantics.
 
-## 7. Explicit non-goals
+## 7. Test/live configuration\n\nNetcash Test Mode is configured in the merchant's NetConnector account. The SDK cannot toggle or verify this remote setting. P0 documents the merchant-side setup and testability limits; it must not offer a local boolean that falsely implies the provider is in test mode. Any future local mode metadata must be caller-declared and clearly distinguished from verified remote configuration.\n\n## 8. Explicit non-goals
 
 No generic provider abstraction, network client, hosted-page scraping, QR rendering, webhook server, callback authentication, merchant persistence, fulfilment, settlement model, tokenisation, refunds, subscriptions, payment requests, automatic retry or RequestTrace lookup.
 
-## 8. Contract decisions that remain gated
+## 9. Contract decisions that remain gated
 
 | Question | Design treatment |
 |---|---|
@@ -152,7 +152,7 @@ No generic provider abstraction, network client, hosted-page scraping, QR render
 | Method codes | Preserve raw string; no closed enum; NCQ-011 |
 | QR parameter encoding | Standards-compliant URL API; verify provider decoding; NCQ-014 |
 
-## 9. Proposed source layout
+## 10. Proposed source layout
 
 - src/index.ts
 - src/core/errors.ts
@@ -167,7 +167,7 @@ No generic provider abstraction, network client, hosted-page scraping, QR render
 
 Keep schemas close to their protocol boundary. Public exports are explicit from index.ts; internal wire constants are not exported.
 
-## 10. G2 acceptance checklist
+## 11. G2 acceptance checklist
 
 - [ ] Public surface reflects Netcash-specific protocol boundaries.
 - [ ] No operation implies network submission, payment success or settlement.
