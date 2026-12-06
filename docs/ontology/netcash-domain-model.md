@@ -245,3 +245,19 @@ Each requires its own protocol, credential, state, failure, security and testabi
 - Test/live differences and test coverage for card, Instant EFT, QR wallets and delayed methods.
 
 No implementation may close these questions by guesswork. Update the source register, contract artifacts, coverage matrix and this ontology together when evidence changes.
+
+
+## 10. M002 contract-discovery amendments (2026-12-06)
+
+The M002 wire-contract drafts in `contracts/` refine the initial research-informed model:
+
+- Pay Now eCommerce is a browser HTML form POST to the hosted Pay Now page; it is not a JSON create-payment operation. The recommended target is the top-level window (`_top`), not an iframe.
+- Scan to Pay uses a distinct QR URL contract with MerchantToken, M2/SVK, Amount and P2. MerchantToken-only static QR is a separate offline failsafe, not a dynamic invoice payment instruction.
+- Notify is the preferred asynchronous status channel, including delayed Bank EFT/Retail outcomes. Accept/Decline/Redirect remain payer-facing browser returns and are not proof of funds.
+- The current documentation is inconsistent on m1/m2 casing, Budget values, optional-field flags, Reason presence and payment-method codes. These are wire-level unknowns, not matters for the ontology to silently normalise.
+- QR-specific notification documentation omits RequestTrace and Method fields present in the generic Pay Now schema. Model these as optional provider evidence until confirmed.
+- Callback authenticity, replay, acknowledgement and retry schedule are unresolved. Parsing a callback does not authenticate it.
+- Preserve raw payment-method/status values. No exhaustive provider enum is approved by M002.
+- The public M002 contract drafts and limitations register supersede any earlier assumption that the initial field inventory is complete.
+
+These amendments do not authorise implementation. G1 owner review remains required before M003 public API design.
