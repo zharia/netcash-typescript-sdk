@@ -1,6 +1,6 @@
 # M002 — Netcash API Research and Contract Discovery
 
-**Status:** Research complete; G1 owner review pending  
+**Status:** Research complete; G1 owner decision pending  
 **Prerequisite:** M001 accepted / G0 passed  
 **Research snapshot:** 2026-12-06
 
@@ -27,12 +27,13 @@ Establish evidence-backed wire contracts for Pay Now eCommerce (card and Instant
 - [Source register](../../docs/api/source-register.md)
 - [Coverage matrix](../../docs/api/coverage-matrix.md)
 - [Known limitations](../../docs/api/known-limitations.md)
+- [G1 review record](G1-REVIEW.md)
 
 ## Findings that constrain design
 
 1. Pay Now eCommerce is browser HTML form POST, not JSON REST.
 2. Scan to Pay is URL construction plus QR encoding; static/offline QR is a separate operational mode.
-3. Notify is the preferred status/reconciliation channel; browser returns are not payment proof.
+3. Notify is the preferred asynchronous status/reconciliation channel; browser returns are not payment proof.
 4. Documentation has field optionality, casing, Budget and method-code inconsistencies.
 5. Callback authenticity, replay protection, acknowledgement and retry timing are not defined in reviewed public docs.
 6. QR amount/reference constraints and URL encoding requirements are not defined.
@@ -42,6 +43,6 @@ Establish evidence-backed wire contracts for Pay Now eCommerce (card and Instant
 
 Documentation-level discovery is complete and unknowns are explicitly registered. Contracts are **drafts**, not verified wire specifications. No sandbox or live transactions were executed; no callback authenticity mechanism has been established.
 
-**G1 is submitted for owner review, not self-approved.** Approval should confirm evidence and residual risk posture are sufficient to proceed to M003 ontology/public API design. Critical unknowns remain implementation blockers and must carry forward.
+G1 is ready for owner decision. The decision record, review criteria and explicit residual risks are maintained in [G1-REVIEW.md](G1-REVIEW.md). The owner may accept the research package for M003 design while retaining the listed unknowns as implementation blockers, or request specific corrections. This is not an invitation to implement payment operations.
 
 No endpoint implementation is authorised by M002 research alone.

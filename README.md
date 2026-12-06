@@ -2,7 +2,7 @@
 
 A production-oriented, strongly typed TypeScript SDK for selected Netcash payment services in South Africa. The initial scope prioritises Pay Now card payments, Instant EFT and Scan to Pay / QR integrations.
 
-> **Project status: M001 accepted; M002 contract research complete and submitted for G1 owner review.** No payment operation is production-ready.
+> **Project status: M001 accepted; M002 research complete and awaiting G1 owner decision.** No payment operation is production-ready.
 
 ## Project principles
 
@@ -22,7 +22,11 @@ A production-oriented, strongly typed TypeScript SDK for selected Netcash paymen
 
 ## Development status
 
-M001 was formally accepted following owner review of G0 evidence. M002 official-document research and draft contract capture are complete; G1 owner review is pending. Research identified provider-document inconsistencies and unresolved callback security/QR constraints. No payment endpoints or SDK operations have been implemented. See the [M002 research report](milestones/M002/README.md).
+M001 was formally accepted following owner review of G0 evidence. M002 official-document research and draft contract capture are complete; the G1 decision is pending. Research identified provider-document inconsistencies and unresolved callback security/QR constraints. No payment endpoints or SDK operations have been implemented. See the [M002 research report](milestones/M002/README.md) and [G1 decision record](milestones/M002/G1-REVIEW.md).
+
+## Project tracking
+
+The repository is the sole source of truth for project work, decisions, blockers, milestone gates and acceptance. GitHub Issues are not used. See the [roadmap](milestones/roadmap.md), milestone records, sprint records and [technical debt register](TECHNICAL_DEBT.md).
 
 ## Documentation
 
