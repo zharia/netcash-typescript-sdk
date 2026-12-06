@@ -8,6 +8,12 @@
 
 Determine whether the implemented P0 surfaces are safe and sufficiently evidenced for a production release candidate. M009 is an assurance milestone, not permission to relax unresolved provider-contract controls.
 
+## Current evidence
+
+- [Production readiness audit](../../docs/security/production-readiness-audit.md)
+- [Known API limitations](../../docs/api/known-limitations.md)
+- [Technical debt register](../../TECHNICAL_DEBT.md)
+
 ## Scope
 
 - Security review of credentials, sensitive form output, parser boundaries and mutation semantics.

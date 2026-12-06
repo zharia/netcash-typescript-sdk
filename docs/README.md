@@ -16,6 +16,7 @@
 - [M002 research report](../milestones/M002/README.md)
 - [M003 design report](../milestones/M003/README.md)
 - [Security](security/README.md)
+- [Production readiness audit](security/production-readiness-audit.md)
 - [Quality gates and guards](quality/README.md)
 - [Development workflow](development/README.md)
 - [Pinned environment](development/environment.md)
