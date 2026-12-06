@@ -14,6 +14,8 @@ Determine whether the implemented P0 surfaces are safe and sufficiently evidence
 - [P0 threat model](../../docs/security/threat-model.md)
 - [Consumer integration guidance](../../docs/security/consumer-integration.md)
 - [Sandbox evidence plan](../../docs/security/sandbox-evidence-plan.md)
+- [G4 review — blocked](G4-REVIEW.md)
+- [G5 release-candidate checklist — draft](G5-RELEASE-CHECKLIST.md)
 - [Known API limitations](../../docs/api/known-limitations.md)
 - [Technical debt register](../../TECHNICAL_DEBT.md)
 
@@ -60,6 +62,6 @@ Statement retrieval and reconciliation are outside this SDK's scope. M008 identi
 - [ ] No critical/high security findings remain unresolved without explicit documented exception.
 - [ ] Callback authenticity and lifecycle limitations have a safe, enforceable integration boundary.
 - [ ] Sandbox compatibility evidence exists for every released operation, or the operation is explicitly excluded from the release.
-- [ ] Package contents and public API are reviewed.
+- [x] Package contents and public API reviewed; CI dry-run manifest inspected.
 - [ ] Publication remains disabled until owner authorises G5/G6.
-- [ ] G4 review evidence and G5 release-candidate checklist are complete.
+- [x] G4 review and G5 release-candidate checklist prepared; G4 remains blocked and G5 is draft only.
